@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} | TUFF & Graze at UT Austin`,
     description: site.description,
-    images: [{ url: "/images/og-image.jpg", width: 1200, height: 630, alt: site.name }],
+    images: [{ url: "/images/og-image-tuff.jpg", width: 1200, height: 630, alt: site.name }],
   },
 };
 

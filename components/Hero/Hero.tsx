@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { SiteContent } from "@/lib/content";
 import { HeroVideo } from "./HeroVideo";
 import styles from "./Hero.module.css";
@@ -22,7 +23,12 @@ export function Hero({ hero, nextSectionId }: Props) {
           fetchPriority="high"
           sizes="100vw"
           className={styles.image}
-          style={{ objectPosition: hero.image.focalPoint }}
+          style={
+            {
+              "--focal": hero.image.focalPoint,
+              "--focal-mobile": hero.image.focalPointMobile ?? hero.image.focalPoint,
+            } as CSSProperties
+          }
         />
         {hero.media === "video" && <HeroVideo mp4={hero.video.mp4} webm={hero.video.webm} />}
         <div className={styles.scrim} aria-hidden="true" />

@@ -31,12 +31,13 @@
   opacity: 1;
 }
 
+/* Three columns: left tabs | logo | right tabs. The equal outer columns keep the logo dead center. */
 .inner {
   position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
+  column-gap: clamp(1.5rem, 3vw, 3rem);
   height: var(--nav-height);
   max-width: calc(var(--max-width) + 2 * var(--gutter));
   margin-inline: auto;
@@ -44,14 +45,20 @@
 }
 
 .logo {
+  grid-column: 2;
+  grid-row: 1;
   display: flex;
   align-items: center;
-  flex: none;
   border-radius: var(--radius);
 }
 
+/* On computers the wrapper disappears and its two lists become grid columns. */
+.menu {
+  display: contents;
+}
+
 .logo img {
-  height: 2.5rem;
+  height: 3rem;
   width: auto;
 }
 
@@ -61,6 +68,18 @@
   align-items: center;
   gap: clamp(0.75rem, 2.2vw, 2rem);
   list-style: none;
+}
+
+.linksLeft {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+}
+
+.linksRight {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
 }
 
 .link {
@@ -151,29 +170,39 @@
 }
 
 @media (max-width: 900px) {
+  /* Logo stays centered; the menu button sits at the right. */
   .menuButton {
     display: inline-flex;
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
   }
 
-  .links {
+  /* The wrapper becomes the drop-down panel, with both lists stacked inside it. */
+  .menu {
     position: absolute;
     top: calc(100% + 3px);
     left: 0;
     right: 0;
     display: none;
     flex-direction: column;
-    align-items: stretch;
-    gap: 0;
     padding: 0.5rem var(--gutter) 1.25rem;
     background: var(--color-black);
     border-bottom: 3px solid var(--color-orange);
   }
 
-  .links[data-open="true"] {
+  .menu[data-open="true"] {
     display: flex;
   }
 
-  .links li + li {
+  .links {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .links li + li,
+  .linksRight li:first-child {
     border-top: 1px solid var(--color-border-on-dark);
   }
 

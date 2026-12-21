@@ -22,7 +22,8 @@ export type SiteContent = {
     subtext: string;
     buttonLabel: string;
     media: "image" | "video";
-    image: ImageRef & { focalPoint: string };
+    /** focalPoint: which part of the photo stays in view on computers; focalPointMobile: on phones (optional). */
+    image: ImageRef & { focalPoint: string; focalPointMobile?: string };
     video: { mp4: string; webm: string };
   };
   about: {

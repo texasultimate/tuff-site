@@ -46,7 +46,9 @@ If your edit has a mistake (a missing comma, a misspelled team name, a bad date)
 | `logo` | Path to the logo in `public/images/`, its alt text, and its width/height in pixels. |
 | `hero.headline`, `hero.subtext`, `hero.buttonLabel` | Text on the angled panel at the top of the homepage. |
 | `hero.media` | `"image"` or `"video"`. |
-| `hero.image.src`, `.alt`, `.focalPoint` | Hero photo, its description for screen readers, and which part stays visible when the photo is cropped (`"center"`, `"right"`, `"70% 40%"`, etc.). |
+| `hero.image.src`, `.alt` | Hero photo and its description for screen readers. |
+| `hero.image.focalPoint` | Which part of the photo stays in view on computer screens when it's cropped (`"left top"`, `"center"`, `"70% 40%"`, etc.). `"left top"` pushes the subject right, away from the text panel. |
+| `hero.image.focalPointMobile` | The same, for phones and upright tablets, which crop away most of the width. Point it at the main subject's face (e.g. `"62% top"`). Optional. |
 | `hero.video.mp4`, `hero.video.webm` | Hero video files in `public/videos/` (leave `webm` as `""` if you only have an mp4). |
 | `about.*` | The "About the club" section: heading, paragraphs, and the TUFF/Graze cards. |
 | `contact.email`, `contact.instagram` | Footer links. |

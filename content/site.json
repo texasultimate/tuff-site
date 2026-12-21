@@ -2,10 +2,10 @@
   "name": "Texas Men's Ultimate",
   "description": "Texas Men's Ultimate at UT Austin: two competitive college ultimate teams, TUFF and Graze, competing in USA Ultimate's South Central region since 1978.",
   "logo": {
-    "src": "/images/logo.svg",
+    "src": "/images/logo-longhorn.png",
     "alt": "TUFF home",
-    "width": 140,
-    "height": 44
+    "width": 207,
+    "height": 168
   },
   "hero": {
     "headline": "Play Ultimate at Texas",
@@ -13,9 +13,10 @@
     "buttonLabel": "Learn more",
     "media": "image",
     "image": {
-      "src": "/images/hero.jpg",
-      "alt": "Ultimate players running down a field under stadium lights",
-      "focalPoint": "center"
+      "src": "/images/hero-tuff.jpg",
+      "alt": "A TUFF player in a burnt orange jersey reaching to block a throw",
+      "focalPoint": "left top",
+      "focalPointMobile": "62% top"
     },
     "video": {
       "mp4": "/videos/hero.mp4",
@@ -35,8 +36,8 @@
         "label": "A team",
         "description": "The program's A team, competing at the top level of the USA Ultimate College Series in the South Central region.",
         "image": {
-          "src": "/images/team-tuff.jpg",
-          "alt": "Players leaping for a disc during an ultimate game"
+          "src": "/images/team-tuff-photo.jpg",
+          "alt": "The TUFF team posing together in burnt orange jerseys on a turf field"
         }
       },
       {
@@ -44,8 +45,8 @@
         "label": "B team",
         "description": "A competitive team with its own tournament schedule and a direct path to TUFF. New players get real games and real reps.",
         "image": {
-          "src": "/images/team-graze.jpg",
-          "alt": "A player marking a thrower during an ultimate game"
+          "src": "/images/team-graze-photo.jpg",
+          "alt": "The Graze team posing together on a grass field"
         }
       }
     ],
@@ -58,9 +59,5 @@
     "email": "PLACEHOLDER@example.com",
     "instagram": "https://www.instagram.com/PLACEHOLDER"
   },
-  "photoCredits": [
-    "PLACEHOLDER photos via Wikimedia Commons: \"Ultimate Frisbee\" by Kyle MacKenzie (CC BY 2.0)",
-    "\"Ultimate frisbee\" by Devon Hollahan (CC BY-SA 2.0)",
-    "\"Ultimate Frisbee, Jul 2009 - 19\" by Ed Yourdon (CC BY-SA 2.0)"
-  ]
+  "photoCredits": []
 }

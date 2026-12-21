@@ -7,6 +7,11 @@ import { useEffect, useRef, useState } from "react";
 import { NAV_LINKS } from "@/lib/navigation";
 import styles from "./Nav.module.css";
 
+// The first half of the tabs go left of the logo, the rest go right.
+const SPLIT = Math.ceil(NAV_LINKS.length / 2);
+const LEFT_LINKS = NAV_LINKS.slice(0, SPLIT);
+const RIGHT_LINKS = NAV_LINKS.slice(SPLIT);
+
 type Props = {
   logo: { src: string; alt: string; width: number; height: number };
 };
@@ -76,23 +81,29 @@ export function Nav({ logo }: Props) {
           <span className="visually-hidden">Menu</span>
         </button>
 
-        <ul id="primary-menu" className={styles.links} data-open={menuOpen}>
-          {NAV_LINKS.map(({ href, label }) => {
-            const current = pathname === href || pathname.startsWith(`${href}/`);
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  className={styles.link}
-                  aria-current={current ? "page" : undefined}
-                  onClick={() => setOpenOn(null)}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        {/* On computers the tabs sit in two groups on either side of the centered logo;
+            on phones this wrapper becomes the drop-down menu. */}
+        <div id="primary-menu" className={styles.menu} data-open={menuOpen}>
+          {[LEFT_LINKS, RIGHT_LINKS].map((group, i) => (
+            <ul key={i} className={`${styles.links} ${i === 0 ? styles.linksLeft : styles.linksRight}`}>
+              {group.map(({ href, label }) => {
+                const current = pathname === href || pathname.startsWith(`${href}/`);
+                return (
+                  <li key={href}>
+                    <Link
+                      href={href}
+                      className={styles.link}
+                      aria-current={current ? "page" : undefined}
+                      onClick={() => setOpenOn(null)}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          ))}
+        </div>
       </nav>
     </header>
   );
