@@ -1,0 +1,67 @@
+# Updating the site (for captains)
+
+You never need to touch React code to update the site. Everything a captain normally changes lives in two files in the `content/` folder, plus photos in `public/images/`.
+
+**Easiest way to edit:** open the file on GitHub, click the pencil icon, make your change, and click **Commit changes**. Vercel rebuilds the site automatically, and it's live within a couple of minutes.
+
+If your edit has a mistake (a missing comma, a misspelled team name, a bad date), the Vercel build **fails and the live site stays as it was**. The build log says which file and which entry to fix.
+
+---
+
+## Tournament schedule: `content/schedule.json`
+
+```json
+{
+  "season": "2026–27",
+  "tournaments": [
+    {
+      "name": "Example Invite",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24",
+      "location": "Austin, TX",
+      "teams": ["TUFF", "Graze"]
+    }
+  ]
+}
+```
+
+| Field | What to write |
+|---|---|
+| `season` | Shown as the section heading, e.g. `"2026–27"` → "2026–27 Season". |
+| `name` | Tournament name. |
+| `startDate`, `endDate` | `YYYY-MM-DD`. For a one-day event, use the same date for both. |
+| `location` | City and state, e.g. `"Austin, TX"`. |
+| `teams` | `["TUFF"]`, `["Graze"]`, or `["TUFF", "Graze"]`. Capitalization matters. |
+
+- The order doesn't matter; the site sorts by date.
+- Once a tournament's end date has passed, it's automatically marked **Completed** (the homepage refreshes daily).
+- To add a tournament, copy an existing `{ ... }` block, paste it after a comma, and edit it. Every block except the last needs a comma after its closing `}`.
+- To show "schedule coming soon", use `"tournaments": []`.
+
+## Club info and homepage text: `content/site.json`
+
+| Field | Controls |
+|---|---|
+| `name`, `description` | Site name, and the description used by search engines and link previews. |
+| `logo` | Path to the logo in `public/images/`, its alt text, and its width/height in pixels. |
+| `hero.headline`, `hero.subtext`, `hero.buttonLabel` | Text on the angled panel at the top of the homepage. |
+| `hero.media` | `"image"` or `"video"`. |
+| `hero.image.src`, `.alt`, `.focalPoint` | Hero photo, its description for screen readers, and which part stays visible when the photo is cropped (`"center"`, `"right"`, `"70% 40%"`, etc.). |
+| `hero.video.mp4`, `hero.video.webm` | Hero video files in `public/videos/` (leave `webm` as `""` if you only have an mp4). |
+| `about.*` | The "About the club" section: heading, paragraphs, and the TUFF/Graze cards. |
+| `contact.email`, `contact.instagram` | Footer links. |
+| `photoCredits` | Credit lines shown in the footer. Set to `[]` once every photo is the team's own. |
+
+## Photos and video
+
+Put files in `public/images/` (or `public/videos/`) and point to them from `site.json` as `/images/filename.jpg`. Replacing a file with the same name needs no JSON change.
+
+| File | Size | Notes |
+|---|---|---|
+| `images/logo.svg` (or `.png`) | ~140×44 display size; SVG preferred, PNG at 3× (420×132) with transparent background | If you use a PNG, update `logo.src`, `width`, `height` in `site.json`. |
+| `images/hero.jpg` | 2400×1350 (16:9), under ~800 KB | The panel covers the lower-left; keep the action center or right. |
+| `images/team-tuff.jpg`, `images/team-graze.jpg` | 1600×1067 (3:2) | One photo per team for the About cards. |
+| `images/og-image.jpg` | 1200×630 | Preview image when the site link is texted or posted. |
+| `videos/hero.mp4` | 1920×1080 or 1280×720, H.264, 10–20 s seamless loop, no audio, under ~4 MB | Then set `hero.media` to `"video"`. The hero image is still used as the fallback. |
+
+Always write a short, specific `alt` for each photo (what's happening, not "image of").

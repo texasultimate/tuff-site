@@ -1,0 +1,115 @@
+.schedule {
+  padding-block: clamp(4rem, 10vw, 7rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.heading {
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.empty {
+  color: var(--color-text-muted-on-dark);
+}
+
+.list {
+  list-style: none;
+  border-top: 1px solid var(--color-border-on-dark);
+}
+
+.row {
+  display: grid;
+  /* Fixed date column so names line up row to row; the badges column sizes to fit. */
+  grid-template-columns: 12rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border-on-dark);
+}
+
+.date {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #e07a2a; /* lighter burnt orange: 7:1 on this background */
+}
+
+.name {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+}
+
+.location {
+  margin-top: 0.25rem;
+  color: var(--color-text-muted-on-dark);
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.teams {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.badge {
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  border: 2px solid var(--color-orange);
+  border-radius: var(--radius);
+}
+
+.badge[data-team="TUFF"] {
+  color: var(--color-white);
+  background: var(--color-orange);
+}
+
+.badge[data-team="Graze"] {
+  color: var(--color-white);
+  background: transparent;
+}
+
+.status {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted-on-dark);
+}
+
+/* Past tournaments step back visually but stay readable. */
+.row[data-past="true"] .date,
+.row[data-past="true"] .name {
+  color: var(--color-text-muted-on-dark);
+}
+
+.row[data-past="true"] .badge {
+  border-color: var(--color-border-on-dark);
+  background: transparent;
+  color: var(--color-text-muted-on-dark);
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .meta {
+    justify-content: flex-start;
+    margin-top: 0.5rem;
+  }
+}

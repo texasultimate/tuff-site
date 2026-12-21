@@ -1,0 +1,66 @@
+{
+  "name": "Texas Men's Ultimate",
+  "description": "Texas Men's Ultimate at UT Austin: two competitive college ultimate teams, TUFF and Graze, competing in USA Ultimate's South Central region since 1978.",
+  "logo": {
+    "src": "/images/logo.svg",
+    "alt": "TUFF home",
+    "width": 140,
+    "height": 44
+  },
+  "hero": {
+    "headline": "Play Ultimate at Texas",
+    "subtext": "Two competitive teams. One program, since 1978.",
+    "buttonLabel": "Learn more",
+    "media": "image",
+    "image": {
+      "src": "/images/hero.jpg",
+      "alt": "Ultimate players running down a field under stadium lights",
+      "focalPoint": "center"
+    },
+    "video": {
+      "mp4": "/videos/hero.mp4",
+      "webm": ""
+    }
+  },
+  "about": {
+    "eyebrow": "About the club",
+    "heading": "One program. Two competitive teams.",
+    "paragraphs": [
+      "Texas Men's Ultimate has been playing at UT Austin since 1978. The program fields two teams, TUFF and Graze, and both compete in USA Ultimate's College Series in the South Central region.",
+      "If you're a senior deciding where to play in college, here's what matters: there's a competitive team for you at Texas whether or not you make TUFF your first year. Graze plays its own tournament schedule and is part of the same program, so you keep competing and developing from day one."
+    ],
+    "teams": [
+      {
+        "name": "TUFF",
+        "label": "A team",
+        "description": "The program's A team, competing at the top level of the USA Ultimate College Series in the South Central region.",
+        "image": {
+          "src": "/images/team-tuff.jpg",
+          "alt": "Players leaping for a disc during an ultimate game"
+        }
+      },
+      {
+        "name": "Graze",
+        "label": "B team",
+        "description": "A competitive team with its own tournament schedule and a direct path to TUFF. New players get real games and real reps.",
+        "image": {
+          "src": "/images/team-graze.jpg",
+          "alt": "A player marking a thrower during an ultimate game"
+        }
+      }
+    ],
+    "cta": {
+      "label": "How to join",
+      "href": "/join"
+    }
+  },
+  "contact": {
+    "email": "PLACEHOLDER@example.com",
+    "instagram": "https://www.instagram.com/PLACEHOLDER"
+  },
+  "photoCredits": [
+    "PLACEHOLDER photos via Wikimedia Commons: \"Ultimate Frisbee\" by Kyle MacKenzie (CC BY 2.0)",
+    "\"Ultimate frisbee\" by Devon Hollahan (CC BY-SA 2.0)",
+    "\"Ultimate Frisbee, Jul 2009 - 19\" by Ed Yourdon (CC BY-SA 2.0)"
+  ]
+}

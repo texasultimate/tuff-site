@@ -1,0 +1,54 @@
+{
+  "season": "2026–27",
+  "tournaments": [
+    {
+      "name": "PLACEHOLDER Fall Classic",
+      "startDate": "2026-11-07",
+      "endDate": "2026-11-08",
+      "location": "Placeholder City, TX",
+      "teams": ["TUFF", "Graze"]
+    },
+    {
+      "name": "PLACEHOLDER Winter Invite",
+      "startDate": "2027-01-23",
+      "endDate": "2027-01-24",
+      "location": "Placeholder City, TX",
+      "teams": ["TUFF"]
+    },
+    {
+      "name": "PLACEHOLDER Developmental Open",
+      "startDate": "2027-02-06",
+      "endDate": "2027-02-07",
+      "location": "Placeholder Town, TX",
+      "teams": ["Graze"]
+    },
+    {
+      "name": "PLACEHOLDER Spring Invitational",
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-28",
+      "location": "Placeholder City, CA",
+      "teams": ["TUFF"]
+    },
+    {
+      "name": "PLACEHOLDER B-Team Showcase",
+      "startDate": "2027-03-13",
+      "endDate": "2027-03-14",
+      "location": "Placeholder Town, OK",
+      "teams": ["Graze"]
+    },
+    {
+      "name": "PLACEHOLDER Conference Championships",
+      "startDate": "2027-04-10",
+      "endDate": "2027-04-11",
+      "location": "Placeholder City, TX",
+      "teams": ["TUFF", "Graze"]
+    },
+    {
+      "name": "PLACEHOLDER South Central Regionals",
+      "startDate": "2027-04-24",
+      "endDate": "2027-04-25",
+      "location": "Placeholder City, TX",
+      "teams": ["TUFF", "Graze"]
+    }
+  ]
+}

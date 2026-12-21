@@ -1,0 +1,7 @@
+# Store text files with LF line endings so edits from Windows, Mac, and GitHub's web editor don't show up as whole-file changes.
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.webm binary
+*.ico binary
