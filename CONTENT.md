@@ -29,9 +29,9 @@ If your edit has a mistake (a missing comma, a misspelled team name, a bad date)
 |---|---|
 | `season` | Shown as the section heading, e.g. `"2026–27"` → "2026–27 Season". |
 | `name` | Tournament name. |
-| `startDate`, `endDate` | `YYYY-MM-DD`. For a one-day event, use the same date for both. |
-| `location` | City and state, e.g. `"Austin, TX"`. |
-| `teams` | `["TUFF"]`, `["Graze"]`, or `["TUFF", "Graze"]`. Capitalization matters. |
+| `startDate`, `endDate` | `YYYY-MM-DD`. For a one-day event, use the same date for both. If the dates aren't set yet, write `"TBD"` for **both**; it shows as "Dates TBD" and is listed after the dated tournaments. |
+| `location` | City and state, e.g. `"Austin, TX"`, or `"TBD"`. |
+| `teams` | `["TUFF"]`, `["Graze"]`, or `["TUFF", "Graze"]`, or `["TBD"]`. Capitalization matters. |
 
 - The order doesn't matter; the site sorts by date.
 - Once a tournament's end date has passed, it's automatically marked **Completed** (the homepage refreshes daily).
@@ -54,9 +54,20 @@ If your edit has a mistake (a missing comma, a misspelled team name, a bad date)
 | `contact.email`, `contact.instagram` | Footer links. |
 | `photoCredits` | Credit lines shown in the footer. Set to `[]` once every photo is the team's own. |
 
+## Alumni Weekend page: `content/alumni.json`
+
+| Field | Controls |
+|---|---|
+| `dates`, `location` | Shown under the page title, e.g. `"January 22–24, 2027"`. Plain text, so write it however you like. |
+| `intro` | Paragraphs at the top of the page. |
+| `attendanceForm.label`, `.url`, `.note` | The RSVP button text, the Google Form link, and the line shown above the button. |
+| `attendanceForm.embedUrl` | Leave as `""` to show a button. To show the form directly on the page instead, set it to the form link with `?embedded=true` at the end. This only works if the form doesn't require Google sign-in. |
+| `timeline` | One `{ ... }` block per event, in order: `day` (events with the same `day` are grouped together), `time`, `title`, `description`, and an optional `link` with `label` and `url`. |
+| `extras` | The highlighted box below the schedule. |
+
 ## Photos and video
 
-Put files in `public/images/` (or `public/videos/`) and point to them from `site.json` as `/images/filename.jpg`. Replacing a file with the same name needs no JSON change.
+Put files in `public/images/` (or `public/videos/`) and point to them from `site.json` as `/images/filename.jpg`. To swap a photo, give the new file a **new name** and update the path in `site.json`. Reusing the old name works too, but browsers and the image cache may keep showing the old photo for a few hours.
 
 | File | Size | Notes |
 |---|---|---|

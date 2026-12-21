@@ -37,6 +37,10 @@
   color: #e07a2a; /* lighter burnt orange: 7:1 on this background */
 }
 
+.date[data-tbd="true"] {
+  color: var(--color-text-muted-on-dark);
+}
+
 .name {
   font-size: clamp(1.5rem, 2.6vw, 1.875rem);
 }
@@ -75,6 +79,12 @@
 .badge[data-team="TUFF"] {
   color: var(--color-white);
   background: var(--color-orange);
+}
+
+.badge[data-team="TBD"] {
+  color: var(--color-text-muted-on-dark);
+  border-color: var(--color-border-on-dark);
+  border-style: dashed;
 }
 
 .badge[data-team="Graze"] {

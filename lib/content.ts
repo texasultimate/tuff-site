@@ -7,8 +7,9 @@
  */
 import siteJson from "@/content/site.json";
 import scheduleJson from "@/content/schedule.json";
+import alumniJson from "@/content/alumni.json";
 
-export const TEAMS = ["TUFF", "Graze"] as const;
+export const TEAMS = ["TUFF", "Graze", "TBD"] as const;
 export type TeamName = (typeof TEAMS)[number];
 
 export type ImageRef = { src: string; alt: string };
@@ -46,6 +47,10 @@ export type Tournament = {
 };
 
 export type Schedule = { season: string; tournaments: Tournament[] };
+
+/** Written in place of both dates when a tournament's dates aren't set yet. */
+export const TBD = "TBD";
+export const isTbd = (t: Tournament) => t.startDate === TBD;
 
 class ContentError extends Error {
   constructor(file: string, message: string) {
@@ -130,10 +135,20 @@ function validateSchedule(raw: unknown): Schedule {
     const where = `tournaments[${i}]${typeof t?.name === "string" ? ` ("${t.name}")` : ""}`;
     requireString(f, t.name, `${where}.name`);
     requireString(f, t.location, `${where}.location`);
-    const start = requireDate(t.startDate, `${where}.startDate`);
-    const end = requireDate(t.endDate, `${where}.endDate`);
-    if (end < start) {
-      throw new ContentError(f, `${where}: "endDate" (${end}) is before "startDate" (${start}).`);
+    const startTbd = t.startDate === TBD;
+    const endTbd = t.endDate === TBD;
+    if (startTbd !== endTbd) {
+      throw new ContentError(
+        f,
+        `${where}: if the dates aren't set yet, write "TBD" for both "startDate" and "endDate".`,
+      );
+    }
+    if (!startTbd) {
+      const start = requireDate(t.startDate, `${where}.startDate`);
+      const end = requireDate(t.endDate, `${where}.endDate`);
+      if (end < start) {
+        throw new ContentError(f, `${where}: "endDate" (${end}) is before "startDate" (${start}).`);
+      }
     }
     if (!Array.isArray(t.teams) || t.teams.length === 0) {
       throw new ContentError(f, `${where}.teams must list at least one team, e.g. ["TUFF"].`);
@@ -147,14 +162,71 @@ function validateSchedule(raw: unknown): Schedule {
       }
     });
   });
+  // Dated tournaments in date order; TBD ones last, in the order they're written.
+  const dated = schedule.tournaments.filter((t) => !isTbd(t));
+  const tbd = schedule.tournaments.filter(isTbd);
   return {
     ...schedule,
-    tournaments: [...schedule.tournaments].sort((a, b) => a.startDate.localeCompare(b.startDate)),
+    tournaments: [...dated.sort((a, b) => a.startDate.localeCompare(b.startDate)), ...tbd],
   };
+}
+
+export type AlumniWeekend = {
+  dates: string;
+  location: string;
+  intro: string[];
+  /** embedUrl: leave "" to show a button instead of embedding (needed while the form requires Google sign-in). */
+  attendanceForm: { label: string; url: string; note: string; embedUrl: string };
+  timeline: {
+    day: string;
+    time: string;
+    title: string;
+    description: string;
+    link?: { label: string; url: string };
+  }[];
+  extras: { title: string; description: string };
+};
+
+function requireUrl(file: string, value: unknown, path: string): string {
+  const url = requireString(file, value, path);
+  if (!/^https?:\/\//.test(url)) {
+    throw new ContentError(file, `"${path}" must be a full link starting with https://, got "${url}".`);
+  }
+  return url;
+}
+
+function validateAlumni(raw: unknown): AlumniWeekend {
+  const f = "alumni.json";
+  const a = raw as AlumniWeekend;
+  requireString(f, a.dates, "dates");
+  requireString(f, a.location, "location");
+  (a.intro ?? []).forEach((p, i) => requireString(f, p, `intro[${i}]`));
+  requireString(f, a.attendanceForm?.label, "attendanceForm.label");
+  requireUrl(f, a.attendanceForm.url, "attendanceForm.url");
+  requireString(f, a.attendanceForm.note, "attendanceForm.note");
+  if (a.attendanceForm.embedUrl) requireUrl(f, a.attendanceForm.embedUrl, "attendanceForm.embedUrl");
+  if (!Array.isArray(a.timeline) || a.timeline.length === 0) {
+    throw new ContentError(f, `"timeline" must list at least one event.`);
+  }
+  a.timeline.forEach((e, i) => {
+    const where = `timeline[${i}]`;
+    requireString(f, e.day, `${where}.day`);
+    requireString(f, e.time, `${where}.time`);
+    requireString(f, e.title, `${where}.title`);
+    requireString(f, e.description, `${where}.description`);
+    if (e.link) {
+      requireString(f, e.link.label, `${where}.link.label`);
+      requireUrl(f, e.link.url, `${where}.link.url`);
+    }
+  });
+  requireString(f, a.extras?.title, "extras.title");
+  requireString(f, a.extras?.description, "extras.description");
+  return a;
 }
 
 export const site: SiteContent = validateSite(siteJson);
 export const schedule: Schedule = validateSchedule(scheduleJson);
+export const alumniWeekend: AlumniWeekend = validateAlumni(alumniJson);
 
 /** "2027-01-23" + "2027-01-24" → "Jan 23 – 24, 2027". Dates are treated as calendar days, never shifted by time zone. */
 export function formatDateRange(startDate: string, endDate: string): string {
@@ -162,6 +234,7 @@ export function formatDateRange(startDate: string, endDate: string): string {
     const [y, m, d] = s.split("-").map(Number);
     return new Date(Date.UTC(y, m - 1, d));
   };
+  if (startDate === TBD) return "Dates TBD";
   const fmt = new Intl.DateTimeFormat("en-US", {
     month: "short",
     day: "numeric",

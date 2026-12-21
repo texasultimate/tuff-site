@@ -1,0 +1,166 @@
+.banner {
+  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
+  padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+}
+
+.when {
+  margin: 0.75rem 0 1.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted-on-dark);
+}
+
+.intro {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+}
+
+.intro p {
+  max-width: 44rem;
+}
+
+.schedule {
+  padding-block: clamp(2.5rem, 6vw, 4rem) clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.heading {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+/* ---------- Timeline ---------- */
+.days {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  list-style: none;
+}
+
+.day {
+  display: grid;
+  grid-template-columns: 12rem minmax(0, 1fr);
+  gap: 0.75rem 2rem;
+}
+
+.dayName {
+  padding-top: 0.15rem;
+  font-size: 1.5rem;
+  color: var(--color-orange);
+}
+
+.events {
+  display: grid;
+  gap: 1.75rem;
+  list-style: none;
+  border-left: 3px solid var(--color-orange);
+}
+
+.event {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+/* Dot on the timeline line */
+.event::before {
+  content: "";
+  position: absolute;
+  top: 0.35rem;
+  left: -0.5rem;
+  width: 0.8125rem;
+  height: 0.8125rem;
+  background: var(--color-white);
+  border: 3px solid var(--color-orange);
+  border-radius: 50%;
+}
+
+.time {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.eventTitle {
+  margin: 0.15rem 0 0.35rem;
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem);
+}
+
+.description {
+  max-width: 40rem;
+}
+
+.eventLink {
+  display: inline-block;
+  margin-top: 0.75rem;
+  padding-block: 0.25rem;
+  font-weight: 700;
+  color: var(--color-orange);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.eventLink:hover {
+  color: var(--color-orange-dark);
+}
+
+.extras {
+  margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  padding: 1.5rem 1.75rem;
+  background: #fbf1e9;
+  border-left: 6px solid var(--color-orange);
+  border-radius: var(--radius);
+}
+
+.extrasTitle {
+  margin-bottom: 0.35rem;
+  font-size: 1.5rem;
+}
+
+/* ---------- RSVP ---------- */
+.rsvp {
+  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.rsvpNote {
+  margin: -0.75rem 0 1.75rem;
+  color: var(--color-text-muted-on-dark);
+}
+
+.inlineLink {
+  color: var(--color-white);
+  text-decoration-color: var(--color-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.formFrame {
+  max-width: 48rem;
+  overflow: hidden;
+  background: var(--color-white);
+  border-radius: var(--radius);
+}
+
+.formFrame iframe {
+  display: block;
+  width: 100%;
+  height: 1400px;
+  border: 0;
+}
+
+@media (max-width: 760px) {
+  .day {
+    grid-template-columns: 1fr;
+  }
+}

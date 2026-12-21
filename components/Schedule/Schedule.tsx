@@ -1,5 +1,5 @@
 import { cacheLife } from "next/cache";
-import { formatDateRange, schedule, todayInAustin } from "@/lib/content";
+import { formatDateRange, isTbd, schedule, todayInAustin } from "@/lib/content";
 import styles from "./Schedule.module.css";
 
 type Props = { id: string };
@@ -28,11 +28,16 @@ export async function Schedule({ id }: Props) {
         ) : (
           <ol className={styles.list}>
             {tournaments.map((t) => {
-              const past = t.endDate < today;
+              const tbd = isTbd(t);
+              const past = !tbd && t.endDate < today;
               return (
                 <li key={`${t.startDate}-${t.name}`} className={styles.row} data-past={past}>
-                  <p className={styles.date}>
-                    <time dateTime={t.startDate}>{formatDateRange(t.startDate, t.endDate)}</time>
+                  <p className={styles.date} data-tbd={tbd}>
+                    {tbd ? (
+                      formatDateRange(t.startDate, t.endDate)
+                    ) : (
+                      <time dateTime={t.startDate}>{formatDateRange(t.startDate, t.endDate)}</time>
+                    )}
                   </p>
                   <div className={styles.event}>
                     <h3 className={styles.name}>{t.name}</h3>

@@ -1,0 +1,53 @@
+{
+  "dates": "January 22–24, 2027",
+  "location": "Austin, TX",
+  "intro": [
+    "We're so excited to have you back in Austin for a special weekend. Here's the plan, and the one thing we need from you: let us know you're coming."
+  ],
+  "attendanceForm": {
+    "label": "RSVP for Alumni Weekend",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLSc7LZBvfqGJUx17Ya9WOl2xhACv-jbUhronZbJNTnPYm9aZ3A/viewform",
+    "note": "Takes a minute. You'll be asked to sign in with a Google account.",
+    "embedUrl": ""
+  },
+  "timeline": [
+    {
+      "day": "Friday, Jan 22",
+      "time": "Evening",
+      "title": "Alumni scrimmage",
+      "description": "Alumni take on the current team."
+    },
+    {
+      "day": "Friday, Jan 22",
+      "time": "After the scrimmage",
+      "title": "Posse East",
+      "description": "The whole program heads to Posse East together for casual drinks and food."
+    },
+    {
+      "day": "Saturday, Jan 23",
+      "time": "Morning",
+      "title": "Hill Country Hoedown hat tournament",
+      "description": "Play with the Austin community in a hat tournament organized by our sister team, Texas Melee. Teams are drawn randomly, so generations of players mix and get the chance to play one another.",
+      "link": {
+        "label": "Sign up for the Hoedown",
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLScwYEu29uyCvI8UIpjXN1HL-nA2ZRI8Vv0-FkgnluKnGjUqYg/viewform"
+      }
+    },
+    {
+      "day": "Saturday, Jan 23",
+      "time": "Evening",
+      "title": "Banquet",
+      "description": "A slideshow presentation, Hall of Fame, auctions, and more."
+    },
+    {
+      "day": "Sunday, Jan 24",
+      "time": "Morning",
+      "title": "Urban Disc Golf",
+      "description": "We'll wrap up the weekend with a program favorite."
+    }
+  ],
+  "extras": {
+    "title": "50th-year gear",
+    "description": "We plan to offer exclusive 50th-year frisbees and hats to all alumni in attendance."
+  }
+}
