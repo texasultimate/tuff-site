@@ -42,20 +42,6 @@
       "endDate": "2027-03-14",
       "location": "Austin, TX",
       "teams": ["TUFF, Graze"]
-    },
-    {
-      "name": "South Texas D-I Men's Conferences",
-      "startDate": "2027-04-10",
-      "endDate": "2027-04-11",
-      "location": "Placeholder City, TX",
-      "teams": ["TUFF", "Graze"]
-    },
-    {
-      "name": "South Central Regionals",
-      "startDate": "2027-04-24",
-      "endDate": "2027-04-25",
-      "location": "Placeholder City, TX",
-      "teams": ["TUFF", "Graze"]
     }
   ]
 }
