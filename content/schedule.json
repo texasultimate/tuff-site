@@ -2,49 +2,56 @@
   "season": "2026–27",
   "tournaments": [
     {
-      "name": "PLACEHOLDER Fall Classic",
-      "startDate": "2026-11-07",
-      "endDate": "2026-11-08",
-      "location": "Placeholder City, TX",
+      "name": "Fall Aggie Classic",
+      "startDate": "2026-10-24",
+      "endDate": "2026-10-25",
+      "location": "College Station, TX",
       "teams": ["TUFF", "Graze"]
     },
     {
-      "name": "PLACEHOLDER Winter Invite",
-      "startDate": "2027-01-23",
-      "endDate": "2027-01-24",
-      "location": "Placeholder City, TX",
+      "name": "Classic City Classic",
+      "startDate": "2026-11-07",
+      "endDate": "2027-11-08",
+      "location": "Athens, GA",
       "teams": ["TUFF"]
     },
     {
-      "name": "PLACEHOLDER Developmental Open",
-      "startDate": "2027-02-06",
-      "endDate": "2027-02-07",
-      "location": "Placeholder Town, TX",
+      "name": "Stu Hanson Tournament",
+      "startDate": "2026-11-07",
+      "endDate": "2027-11-08",
+      "location": "San Antonio, TX",
       "teams": ["Graze"]
     },
     {
-      "name": "PLACEHOLDER Spring Invitational",
+      "name": "Florida Warmup",
+      "startDate": "2027-02-05",
+      "endDate": "2027-02-07",
+      "location": "Apopka, FL",
+      "teams": ["TUFF"]
+    },
+    {
+      "name": "Smoky Mountain Invite",
       "startDate": "2027-02-27",
       "endDate": "2027-02-28",
-      "location": "Placeholder City, CA",
+      "location": "Knoxville, Tennessee",
       "teams": ["TUFF"]
     },
     {
-      "name": "PLACEHOLDER B-Team Showcase",
+      "name": "Centex",
       "startDate": "2027-03-13",
       "endDate": "2027-03-14",
-      "location": "Placeholder Town, OK",
-      "teams": ["Graze"]
+      "location": "Austin, TX",
+      "teams": ["TUFF, Graze"]
     },
     {
-      "name": "PLACEHOLDER Conference Championships",
+      "name": "South Texas D-I Men's Conferences",
       "startDate": "2027-04-10",
       "endDate": "2027-04-11",
       "location": "Placeholder City, TX",
       "teams": ["TUFF", "Graze"]
     },
     {
-      "name": "PLACEHOLDER South Central Regionals",
+      "name": "South Central Regionals",
       "startDate": "2027-04-24",
       "endDate": "2027-04-25",
       "location": "Placeholder City, TX",
