@@ -4,9 +4,9 @@
     "alt": "TUFF team photo in orange jerseys, throwing up the horns",
     "focalPoint": "50% 50%",
     "focalPointMobile": "45% 55%",
-    "width": 100,
-    "fade": 10,
-    "fit": "contain"
+    "fade": 5,
+    "fit": "contain",
+    "height": 30
   },
   "players": [
     { "first": "Aidan", "last": "Pulido", "number": 25 },

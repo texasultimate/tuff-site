@@ -3,7 +3,7 @@
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(24rem, 38vw, 34rem);
+  min-height: var(--banner-height, clamp(24rem, 38vw, 34rem));
   padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
   overflow: hidden;
@@ -58,6 +58,10 @@
 /* fit "contain" (computers only): the whole photo, full height, against the right
    edge, its left side fading gradually into the dark background. */
 @media (min-width: 761px) {
+  .banner[data-fit="contain"] .media {
+    width: 100%;
+  }
+
   .banner[data-fit="contain"] .image {
     left: auto !important;
     right: 0;
@@ -74,8 +78,35 @@
     );
   }
 
+  /* Also fade the bottom edge into a dark section below (History's stats). */
+  .banner[data-fit="contain"][data-blend-bottom] .image {
+    mask-image:
+      linear-gradient(
+        to right,
+        transparent 0%,
+        rgb(0 0 0 / 0.3) calc(var(--fade) * 0.3),
+        rgb(0 0 0 / 0.7) calc(var(--fade) * 0.6),
+        #000 var(--fade)
+      ),
+      linear-gradient(to top, transparent 0%, #000 22%);
+    mask-composite: intersect;
+  }
+
+  /* Dark backing that ends exactly where the text ends. On wide screens the photo
+     starts past the text, so this covers nothing; on narrower ones it keeps the
+     text readable where the photo slides underneath. */
   .banner[data-fit="contain"] .media::after {
-    display: none;
+    --text-end: calc(max(var(--gutter), (100% - var(--max-width)) / 2) + var(--text-width, 34rem));
+    background: linear-gradient(
+      to right,
+      var(--color-surface) 0%,
+      rgb(13 13 13 / 0.85) calc(var(--text-end) - 6rem),
+      transparent var(--text-end)
+    );
+  }
+
+  .banner[data-fit="contain"][data-title-only] .media::after {
+    --text-width: 19rem;
   }
 }
 

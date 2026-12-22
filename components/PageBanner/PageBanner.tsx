@@ -29,8 +29,10 @@ export function PageBanner({ title, image, children, blendBottom = false }: Prop
   return (
     <header
       className={`${styles.banner} on-dark`}
+      style={image.height ? ({ "--banner-height": `${image.height}rem` } as CSSProperties) : undefined}
       data-blend-bottom={blendBottom || undefined}
       data-fit={image.fit === "contain" ? "contain" : undefined}
+      data-title-only={children ? undefined : true}
     >
       <div className={styles.media} style={focus}>
         <Image
@@ -39,7 +41,7 @@ export function PageBanner({ title, image, children, blendBottom = false }: Prop
           fill
           preload
           fetchPriority="high"
-          sizes="(max-width: 760px) 100vw, 65vw"
+          sizes={image.fit === "contain" ? "(max-width: 760px) 100vw, 80vw" : `(max-width: 760px) 100vw, ${image.width ?? 65}vw`}
           className={styles.image}
         />
       </div>
