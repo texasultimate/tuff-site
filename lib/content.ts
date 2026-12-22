@@ -83,7 +83,8 @@ function requireImage(file: string, value: unknown, path: string): void {
  * On computers: width = % of the banner the photo covers (from the right), fade = % of the photo the
  * dark fade spans, zoom = how far to zoom in (1.25 = 25%), anchored at zoomOrigin.
  * fit "contain" shows the whole photo against the right edge instead of filling the width.
- * height = the banner's height on computers, in rem (16px each); shorter makes a "contain" photo smaller.
+ * height = the banner's height on computers, in rem (16px each), or any CSS length as text.
+ * fadeFrom "bottom" darkens upward from the bottom edge (behind the title) instead of from the left.
  */
 export type BannerImage = ImageRef & {
   focalPoint?: string;
@@ -93,7 +94,8 @@ export type BannerImage = ImageRef & {
   zoom?: number;
   zoomOrigin?: string;
   fit?: "cover" | "contain";
-  height?: number;
+  height?: number | string;
+  fadeFrom?: "left" | "bottom";
 };
 
 function requireBanner(file: string, value: unknown): BannerImage {
@@ -102,7 +104,7 @@ function requireBanner(file: string, value: unknown): BannerImage {
   if (b.focalPoint !== undefined) requireString(file, b.focalPoint, "banner.focalPoint");
   if (b.focalPointMobile !== undefined) requireString(file, b.focalPointMobile, "banner.focalPointMobile");
   if (b.zoomOrigin !== undefined) requireString(file, b.zoomOrigin, "banner.zoomOrigin");
-  const checkNumber = (key: "width" | "fade" | "zoom" | "height", min: number, max: number) => {
+  const checkNumber = (key: "width" | "fade" | "zoom", min: number, max: number) => {
     const v = b[key];
     if (v !== undefined && (typeof v !== "number" || v < min || v > max)) {
       throw new ContentError(file, `"banner.${key}" must be a number from ${min} to ${max}, without quotes.`);
@@ -114,7 +116,14 @@ function requireBanner(file: string, value: unknown): BannerImage {
   checkNumber("width", 30, 100);
   checkNumber("fade", 0, 100);
   checkNumber("zoom", 1, 3);
-  checkNumber("height", 16, 48);
+  if (typeof b.height === "number") {
+    if (b.height < 16 || b.height > 48) throw new ContentError(file, `"banner.height" must be from 16 to 48 (rem).`);
+  } else if (b.height !== undefined) {
+    requireString(file, b.height, "banner.height");
+  }
+  if (b.fadeFrom !== undefined && b.fadeFrom !== "left" && b.fadeFrom !== "bottom") {
+    throw new ContentError(file, `"banner.fadeFrom" must be "left" or "bottom".`);
+  }
   return b;
 }
 

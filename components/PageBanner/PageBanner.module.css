@@ -55,6 +55,20 @@
     );
 }
 
+/* fadeFrom "bottom" (computers only): full-width photo, darkened upward from
+   the bottom edge where the title sits. */
+@media (min-width: 761px) {
+  .banner[data-fade-from="bottom"] .media::after {
+    background: linear-gradient(
+      to top,
+      var(--color-surface) 0%,
+      rgb(13 13 13 / 0.85) calc(var(--fade) * 0.4),
+      rgb(13 13 13 / 0.4) calc(var(--fade) * 0.75),
+      transparent var(--fade)
+    );
+  }
+}
+
 /* fit "contain" (computers only): the whole photo, full height, against the right
    edge, its left side fading gradually into the dark background. */
 @media (min-width: 761px) {

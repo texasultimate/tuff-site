@@ -110,7 +110,8 @@ Each of those pages has a `banner` with `src` and `alt`, plus optional framing s
 | `fade` | How far into the photo the dark fade reaches, as a % of the photo (default `100`). Smaller means less of the photo is darkened. |
 | `zoom` / `zoomOrigin` | Zoom in (e.g. `1.25`), anchored at `zoomOrigin` (e.g. `"0% 30%"` zooms toward the right). |
 | `fit` | `"contain"` shows the whole photo at full header height against the right edge, with `fade` as the % of the photo that fades in on its left (Roster and History use this). |
-| `height` | The header's height on computers, in rem (16px each). With `"fit": "contain"`, a shorter header makes the photo smaller so it starts further right. |
+| `height` | The header's height on computers: a number in rem (16px each), or a CSS length as text. Roster uses `"calc(25.7vw + 18rem)"` so the header grows with screen width and the title stays below everyone's faces. |
+| `fadeFrom` | `"bottom"` darkens upward from the bottom edge, behind the title, instead of from the left. `fade` is then the % of the header height it covers. |
 
 Numbers go without quotes. The three photos beside the roster table are the `photos` list in `roster.json`.
 

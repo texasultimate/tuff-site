@@ -2,11 +2,12 @@
   "banner": {
     "src": "/images/banner-roster.jpg",
     "alt": "TUFF team photo in orange jerseys, throwing up the horns",
-    "focalPoint": "50% 50%",
+    "focalPoint": "50% min(0px, max(calc(4.5rem - 10.3vw), calc(18rem - 25.7vw)))",
     "focalPointMobile": "45% 55%",
-    "fade": 5,
-    "fit": "contain",
-    "height": 30
+    "width": 100,
+    "fadeFrom": "bottom",
+    "fade": 40,
+    "height": "calc(25.7vw + 18rem)"
   },
   "players": [
     { "first": "Aidan", "last": "Pulido", "number": 25 },

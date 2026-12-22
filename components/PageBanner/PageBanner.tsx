@@ -29,7 +29,14 @@ export function PageBanner({ title, image, children, blendBottom = false }: Prop
   return (
     <header
       className={`${styles.banner} on-dark`}
-      style={image.height ? ({ "--banner-height": `${image.height}rem` } as CSSProperties) : undefined}
+      style={
+        image.height !== undefined
+          ? ({
+              "--banner-height": typeof image.height === "number" ? `${image.height}rem` : image.height,
+            } as CSSProperties)
+          : undefined
+      }
+      data-fade-from={image.fadeFrom === "bottom" ? "bottom" : undefined}
       data-blend-bottom={blendBottom || undefined}
       data-fit={image.fit === "contain" ? "contain" : undefined}
       data-title-only={children ? undefined : true}
