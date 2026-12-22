@@ -23,14 +23,17 @@ export function Footer() {
           </ul>
         </nav>
 
-        <ul className={styles.links}>
-          <li>
-            <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </li>
-          <li>
-            <a href={contact.instagram}>Instagram</a>
-          </li>
-        </ul>
+        <div>
+          <h2 className={styles.heading}>Reach out or follow</h2>
+          <ul className={styles.links}>
+            <li>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+            <li>
+              <a href={contact.instagram}>{instagramHandle(contact.instagram)} on Instagram</a>
+            </li>
+          </ul>
+        </div>
       </div>
 
       {photoCredits.length > 0 && (
@@ -40,4 +43,14 @@ export function Footer() {
       )}
     </footer>
   );
+}
+
+/** "https://www.instagram.com/texasmensultimate/?hl=en" → "@texasmensultimate" */
+function instagramHandle(url: string): string {
+  try {
+    const name = new URL(url).pathname.split("/").filter(Boolean)[0];
+    return name ? `@${name}` : "Us";
+  } catch {
+    return "Us";
+  }
 }
