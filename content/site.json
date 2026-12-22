@@ -34,7 +34,7 @@
       {
         "name": "TUFF",
         "label": "A team",
-        "description": "The A team. Thirty trips to Nationals, the second most of any program ever, and eight in a row from 2018 to 2026.",
+        "description": "The competitive team. Thirty trips to Nationals, the second most of any program ever, and eight in a row from 2018 to 2026. Travels around the country to play against the country's best.",
         "image": {
           "src": "/images/team-tuff-photo.jpg",
           "alt": "The TUFF team posing together in burnt orange jerseys on a turf field"
@@ -43,7 +43,7 @@
       {
         "name": "Graze",
         "label": "B team",
-        "description": "The B team, and a competitive team in its own right. Graze plays its own tournament schedule, takes on other schools' A teams, and is the path to TUFF.",
+        "description": "The developmental team. Competitive in its own right, Graze plays its own tournament schedule, travels around Texas, and helps players take that next step in their game.",
         "image": {
           "src": "/images/team-graze-photo.jpg",
           "alt": "The Graze team posing together on a grass field"
