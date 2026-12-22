@@ -78,6 +78,43 @@ function requireImage(file: string, value: unknown, path: string): void {
   requireString(file, img.alt, `${path}.alt`);
 }
 
+/**
+ * A page-header photo. focalPoint is a CSS object-position, e.g. "50% 30%" (left/right, then up/down).
+ * On computers: width = % of the banner the photo covers (from the right), fade = % of the photo the
+ * dark fade spans, zoom = how far to zoom in (1.25 = 25%), anchored at zoomOrigin.
+ * fit "contain" shows the whole photo against the right edge instead of filling the width.
+ */
+export type BannerImage = ImageRef & {
+  focalPoint?: string;
+  focalPointMobile?: string;
+  width?: number;
+  fade?: number;
+  zoom?: number;
+  zoomOrigin?: string;
+  fit?: "cover" | "contain";
+};
+
+function requireBanner(file: string, value: unknown): BannerImage {
+  requireImage(file, value, "banner");
+  const b = value as BannerImage;
+  if (b.focalPoint !== undefined) requireString(file, b.focalPoint, "banner.focalPoint");
+  if (b.focalPointMobile !== undefined) requireString(file, b.focalPointMobile, "banner.focalPointMobile");
+  if (b.zoomOrigin !== undefined) requireString(file, b.zoomOrigin, "banner.zoomOrigin");
+  const checkNumber = (key: "width" | "fade" | "zoom", min: number, max: number) => {
+    const v = b[key];
+    if (v !== undefined && (typeof v !== "number" || v < min || v > max)) {
+      throw new ContentError(file, `"banner.${key}" must be a number from ${min} to ${max}, without quotes.`);
+    }
+  };
+  if (b.fit !== undefined && b.fit !== "cover" && b.fit !== "contain") {
+    throw new ContentError(file, `"banner.fit" must be "cover" or "contain".`);
+  }
+  checkNumber("width", 30, 100);
+  checkNumber("fade", 0, 100);
+  checkNumber("zoom", 1, 3);
+  return b;
+}
+
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 function requireDate(value: unknown, path: string): string {
@@ -170,6 +207,7 @@ function validateSchedule(raw: unknown): Schedule {
 }
 
 export type AlumniWeekend = {
+  banner: BannerImage;
   dates: string;
   location: string;
   intro: string[];
@@ -196,6 +234,7 @@ function requireUrl(file: string, value: unknown, path: string): string {
 function validateAlumni(raw: unknown): AlumniWeekend {
   const f = "alumni.json";
   const a = raw as AlumniWeekend;
+  requireBanner(f, a.banner);
   requireString(f, a.dates, "dates");
   requireString(f, a.location, "location");
   (a.intro ?? []).forEach((p, i) => requireString(f, p, `intro[${i}]`));
@@ -223,6 +262,7 @@ function validateAlumni(raw: unknown): AlumniWeekend {
 }
 
 export type History = {
+  banner: BannerImage;
   intro: string;
   stats: { value: string; label: string }[];
   eras: { title: string; paragraphs: string[] }[];
@@ -234,6 +274,7 @@ export type History = {
 function validateHistory(raw: unknown): History {
   const f = "history.json";
   const h = raw as History;
+  requireBanner(f, h.banner);
   requireString(f, h.intro, "intro");
   (h.stats ?? []).forEach((s, i) => {
     requireString(f, s.value, `stats[${i}].value`);
@@ -261,11 +302,13 @@ function validateHistory(raw: unknown): History {
 }
 
 export type Player = { first: string; last: string; number: number; captain?: boolean };
-export type Roster = { players: Player[]; coaches: string[] };
+export type Roster = { banner: BannerImage; players: Player[]; coaches: string[]; photos: ImageRef[] };
 
 function validateRoster(raw: unknown): Roster {
   const f = "roster.json";
   const r = raw as Roster;
+  requireBanner(f, r.banner);
+  (r.photos ?? []).forEach((img, i) => requireImage(f, img, `photos[${i}]`));
   const seen = new Map<number, string>();
   (r.players ?? []).forEach((p, i) => {
     requireString(f, p.first, `players[${i}].first`);
@@ -284,15 +327,21 @@ function validateRoster(raw: unknown): Roster {
   });
   (r.coaches ?? []).forEach((c, i) => requireString(f, c, `coaches[${i}]`));
   // Always shown in jersey-number order, whatever order the file lists them in.
-  return { players: [...(r.players ?? [])].sort((a, b) => a.number - b.number), coaches: r.coaches ?? [] };
+  return {
+    banner: r.banner,
+    players: [...(r.players ?? [])].sort((a, b) => a.number - b.number),
+    coaches: r.coaches ?? [],
+    photos: r.photos ?? [],
+  };
 }
 
 export type JoinSection = { eyebrow: string; title: string; paragraphs: string[]; cta: string };
-export type JoinContent = { intro: string; sections: JoinSection[] };
+export type JoinContent = { banner: BannerImage; intro: string; sections: JoinSection[] };
 
 function validateJoin(raw: unknown): JoinContent {
   const f = "join.json";
   const j = raw as JoinContent;
+  requireBanner(f, j.banner);
   requireString(f, j.intro, "intro");
   (j.sections ?? []).forEach((s, i) => {
     requireString(f, s.eyebrow, `sections[${i}].eyebrow`);

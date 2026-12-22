@@ -1,0 +1,116 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(24rem, 38vw, 34rem);
+  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+  overflow: hidden;
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+/* Photo fills the right side of the banner (65% unless the content file says otherwise). */
+.media {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: var(--media-width);
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  object-position: var(--focal);
+  transform: scale(var(--zoom));
+  transform-origin: var(--zoom-origin);
+}
+
+/* Dark on the left, where the text is, fading into the photo. */
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    var(--color-surface) 0%,
+    rgb(13 13 13 / 0.88) calc(var(--fade) * 0.22),
+    rgb(13 13 13 / 0.45) calc(var(--fade) * 0.5),
+    rgb(13 13 13 / 0.1) calc(var(--fade) * 0.75),
+    transparent var(--fade)
+  );
+}
+
+.banner[data-blend-bottom] .media::after {
+  background:
+    linear-gradient(to top, var(--color-surface) 0%, transparent 30%),
+    linear-gradient(
+      to right,
+      var(--color-surface) 0%,
+      rgb(13 13 13 / 0.88) calc(var(--fade) * 0.22),
+      rgb(13 13 13 / 0.45) calc(var(--fade) * 0.5),
+      rgb(13 13 13 / 0.1) calc(var(--fade) * 0.75),
+      transparent var(--fade)
+    );
+}
+
+/* fit "contain" (computers only): the whole photo, full height, against the right
+   edge, its left side fading gradually into the dark background. */
+@media (min-width: 761px) {
+  .banner[data-fit="contain"] .image {
+    left: auto !important;
+    right: 0;
+    width: auto !important;
+    max-width: none;
+    object-fit: fill;
+    transform: none;
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgb(0 0 0 / 0.3) calc(var(--fade) * 0.3),
+      rgb(0 0 0 / 0.7) calc(var(--fade) * 0.6),
+      #000 var(--fade)
+    );
+  }
+
+  .banner[data-fit="contain"] .media::after {
+    display: none;
+  }
+}
+
+.content {
+  position: relative;
+}
+
+.title {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  text-shadow: 0 2px 16px rgb(0 0 0 / 0.5);
+}
+
+/* Phones: photo across the full width, text at the bottom over a dark fade. */
+@media (max-width: 760px) {
+  .banner {
+    min-height: 30rem;
+  }
+
+  .media {
+    width: 100%;
+  }
+
+  .image {
+    object-position: var(--focal-mobile);
+    transform: none;
+  }
+
+  .media::after,
+  .banner[data-blend-bottom] .media::after {
+    background: linear-gradient(
+      to top,
+      var(--color-surface) 0%,
+      rgb(13 13 13 / 0.9) 35%,
+      rgb(13 13 13 / 0.45) 65%,
+      rgb(13 13 13 / 0.15) 100%
+    );
+  }
+}

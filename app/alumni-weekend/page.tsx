@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBanner } from "@/components/PageBanner/PageBanner";
 import type { ReactNode } from "react";
 import { alumniWeekend } from "@/lib/content";
 import styles from "./page.module.css";
@@ -30,18 +31,14 @@ export default function AlumniWeekendPage() {
 
   return (
     <>
-      <header className={`${styles.banner} on-dark`}>
-        <div className="container">
-          <p className="eyebrow">Texas Men&apos;s Ultimate</p>
-          <h1 className={styles.title}>Alumni Weekend</h1>
-          <p className={styles.when}>
-            {dates} · {location}
-          </p>
-          <a href="#rsvp" className="button">
-            {attendanceForm.label}
-          </a>
-        </div>
-      </header>
+      <PageBanner title="Alumni Weekend" image={alumniWeekend.banner}>
+        <p className={styles.when}>
+          {dates} · {location}
+        </p>
+        <a href="#rsvp" className="button">
+          {attendanceForm.label}
+        </a>
+      </PageBanner>
 
       <section className={`container ${styles.intro}`} aria-label="Introduction">
         {intro.map((p) => (

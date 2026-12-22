@@ -98,3 +98,17 @@ Put files in `public/images/` (or `public/videos/`) and point to them from `site
 | `videos/hero.mp4` | 1920×1080 or 1280×720, H.264, 10–20 s seamless loop, no audio, under ~4 MB | Then set `hero.media` to `"video"`. The hero image is still used as the fallback. |
 
 Always write a short, specific `alt` for each photo (what's happening, not "image of").
+
+## Page header photos (`banner` in roster.json, join.json, history.json, alumni.json)
+
+Each of those pages has a `banner` with `src` and `alt`, plus optional framing settings for computer screens:
+
+| Field | Controls |
+|---|---|
+| `focalPoint` / `focalPointMobile` | Which part of the photo stays in view, as left/right then up/down, e.g. `"50% 30%"`. |
+| `width` | How much of the header the photo covers, from the right edge (default `65`). Bigger shows more of the photo. |
+| `fade` | How far into the photo the dark fade reaches, as a % of the photo (default `100`). Smaller means less of the photo is darkened. |
+| `zoom` / `zoomOrigin` | Zoom in (e.g. `1.25`), anchored at `zoomOrigin` (e.g. `"0% 30%"` zooms toward the right). |
+| `fit` | `"contain"` shows the whole photo at full header height against the right edge, with `fade` as the % of the photo that fades in on its left (Roster uses this). |
+
+Numbers go without quotes. The three photos beside the roster table are the `photos` list in `roster.json`.

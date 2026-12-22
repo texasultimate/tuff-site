@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBanner } from "@/components/PageBanner/PageBanner";
 import { history } from "@/lib/content";
 import styles from "./page.module.css";
 
@@ -12,13 +13,9 @@ export default function HistoryPage() {
 
   return (
     <>
-      <header className={`${styles.banner} on-dark`}>
-        <div className="container">
-          <p className="eyebrow">Texas Men&apos;s Ultimate</p>
-          <h1 className={styles.title}>History</h1>
-          <p className={styles.intro}>{intro}</p>
-        </div>
-      </header>
+      <PageBanner title="History" image={history.banner} blendBottom>
+        <p className={styles.intro}>{intro}</p>
+      </PageBanner>
 
       <section className={`${styles.stats} on-dark`} aria-label="Program by the numbers">
         <dl className={`container ${styles.statList}`}>

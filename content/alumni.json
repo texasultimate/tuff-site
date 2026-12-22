@@ -1,4 +1,14 @@
 {
+  "banner": {
+    "src": "/images/banner-alumni.jpg",
+    "alt": "Texas players and alumni catching up on the sideline at a tournament",
+    "focalPoint": "60% 30%",
+    "focalPointMobile": "68% 30%",
+    "width": 65,
+    "fade": 55,
+    "zoom": 1.25,
+    "zoomOrigin": "0% 30%"
+  },
   "dates": "January 22–24, 2027",
   "location": "Austin, TX",
   "intro": [

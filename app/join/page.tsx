@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageBanner } from "@/components/PageBanner/PageBanner";
 import { join, site } from "@/lib/content";
 import styles from "./page.module.css";
 
@@ -13,13 +14,9 @@ export default function JoinPage() {
 
   return (
     <>
-      <header className={`${styles.banner} on-dark`}>
-        <div className="container">
-          <p className="eyebrow">Texas Men&apos;s Ultimate</p>
-          <h1 className={styles.title}>Join</h1>
-          <p className={styles.intro}>{join.intro}</p>
-        </div>
-      </header>
+      <PageBanner title="Join" image={join.banner}>
+        <p className={styles.intro}>{join.intro}</p>
+      </PageBanner>
 
       <div className={`container ${styles.halves}`}>
         {join.sections.map((s, i) => (

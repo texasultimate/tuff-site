@@ -1,4 +1,13 @@
 {
+  "banner": {
+    "src": "/images/banner-roster.jpg",
+    "alt": "TUFF team photo in orange jerseys, throwing up the horns",
+    "focalPoint": "50% 50%",
+    "focalPointMobile": "45% 55%",
+    "width": 100,
+    "fade": 22,
+    "fit": "contain"
+  },
   "players": [
     { "first": "Aidan", "last": "Pulido", "number": 25 },
     { "first": "Andy", "last": "Wang", "number": 20 },
@@ -29,5 +38,10 @@
     { "first": "Taylor", "last": "Masterson", "number": 22 },
     { "first": "Zach", "last": "White", "number": 7 }
   ],
-  "coaches": ["Calvin Lin", "Matt Chambers", "Jack Joshi"]
+  "coaches": ["Calvin Lin", "Matt Chambers", "Jack Joshi"],
+  "photos": [
+    { "src": "/images/roster-side-1.jpg", "alt": "Players in black jerseys huddled arm in arm at sunset" },
+    { "src": "/images/roster-side-2.jpg", "alt": "The team circled up on a misty morning field" },
+    { "src": "/images/roster-side-3.jpg", "alt": "TUFF celebrating together with hands raised after a game" }
+  ]
 }

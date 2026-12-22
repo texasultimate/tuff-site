@@ -1,16 +1,5 @@
-.banner {
-  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
-  padding-bottom: clamp(2rem, 5vw, 3rem);
-  color: var(--color-white);
-  background: var(--color-surface);
-}
-
-.title {
-  font-size: clamp(2.75rem, 8vw, 5rem);
-}
-
 .intro {
-  max-width: 44rem;
+  max-width: 34rem;
   margin-top: 1rem;
   font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
   color: rgb(255 255 255 / 0.9);

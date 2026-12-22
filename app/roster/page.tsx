@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import { PageBanner } from "@/components/PageBanner/PageBanner";
 import { roster } from "@/lib/content";
 import styles from "./page.module.css";
 
@@ -8,19 +10,14 @@ export const metadata: Metadata = {
 };
 
 export default function RosterPage() {
-  const { players, coaches } = roster;
+  const { banner, players, coaches, photos } = roster;
 
   return (
     <>
-      <header className={`${styles.banner} on-dark`}>
-        <div className="container">
-          <p className="eyebrow">Texas Men&apos;s Ultimate</p>
-          <h1 className={styles.title}>Roster</h1>
-        </div>
-      </header>
+      <PageBanner title="Roster" image={banner} />
 
       <div className={`container ${styles.body}`}>
-        <section aria-labelledby="players-heading">
+        <section className={styles.players} aria-labelledby="players-heading">
           <h2 id="players-heading" className={styles.sectionTitle}>
             Players
           </h2>
@@ -60,7 +57,7 @@ export default function RosterPage() {
         </section>
 
         {coaches.length > 0 && (
-          <section aria-labelledby="coaches-heading">
+          <section className={styles.coachesSection} aria-labelledby="coaches-heading">
             <h2 id="coaches-heading" className={styles.sectionTitle}>
               Coaches
             </h2>
@@ -70,6 +67,22 @@ export default function RosterPage() {
               ))}
             </ul>
           </section>
+        )}
+
+        {photos.length > 0 && (
+          <div className={styles.photos}>
+            {photos.map((img) => (
+              <div key={img.src} className={styles.photo}>
+                <Image
+                  src={img.src}
+                  alt={img.alt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 40rem"
+                  className={styles.photoImg}
+                />
+              </div>
+            ))}
+          </div>
         )}
       </div>
     </>

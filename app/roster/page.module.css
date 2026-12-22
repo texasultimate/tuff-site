@@ -1,18 +1,55 @@
-.banner {
-  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
-  padding-bottom: clamp(2rem, 5vw, 3rem);
-  color: var(--color-white);
-  background: var(--color-surface);
-}
-
-.title {
-  font-size: clamp(2.75rem, 8vw, 5rem);
-}
-
+/* Desktop: table and coaches on the left, photos down the right.
+   Phones: table, then photos, then coaches. */
 .body {
   display: grid;
+  grid-template-areas:
+    "players"
+    "photos"
+    "coaches";
   gap: clamp(2.5rem, 6vw, 4rem);
   padding-block: clamp(3rem, 7vw, 5rem) clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.players {
+  grid-area: players;
+}
+
+.coachesSection {
+  grid-area: coaches;
+}
+
+.photos {
+  grid-area: photos;
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.photoImg {
+  object-fit: cover;
+}
+
+@media (min-width: 901px) {
+  .body {
+    grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+    grid-template-areas:
+      "players photos"
+      "coaches photos";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  /* Line the first photo up with the top of the table, below the heading. */
+  .photos {
+    padding-top: calc(clamp(2rem, 4.5vw, 3rem) * 1.1 + 1.25rem);
+  }
 }
 
 .sectionTitle {
@@ -21,7 +58,6 @@
 }
 
 .tableWrap {
-  max-width: 28rem;
   overflow-x: auto;
 }
 

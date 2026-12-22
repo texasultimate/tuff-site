@@ -1,4 +1,12 @@
 {
+  "banner": {
+    "src": "/images/banner-join.jpg",
+    "alt": "The team huddled up arm in arm on the practice field at sunset",
+    "focalPoint": "50% 20%",
+    "focalPointMobile": "50% 30%",
+    "width": 80,
+    "fade": 60
+  },
   "intro": "Whether you've been throwing since middle school or have never touched a disc, there's a place for you on Texas Men's Ultimate.",
   "sections": [
     {

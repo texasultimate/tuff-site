@@ -1,4 +1,14 @@
 {
+  "banner": {
+    "src": "/images/banner-history.jpg",
+    "alt": "TUFF in a team huddle in front of a USA Ultimate banner at a tournament",
+    "focalPoint": "50% 70%",
+    "focalPointMobile": "50% 65%",
+    "width": 56,
+    "fade": 35,
+    "zoom": 1.08,
+    "zoomOrigin": "0% 70%"
+  },
   "intro": "Texas Men's Ultimate has been playing since 1978. In that time we've been to the college national championships 30 times, the second most of any program in D-I men's history.",
   "stats": [
     { "value": "30", "label": "Nationals appearances, 2nd all-time" },
