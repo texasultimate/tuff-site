@@ -336,7 +336,14 @@ function validateRoster(raw: unknown): Roster {
 }
 
 export type JoinSection = { eyebrow: string; title: string; paragraphs: string[]; cta: string };
-export type JoinContent = { banner: BannerImage; intro: string; sections: JoinSection[] };
+export type Scholarship = {
+  eyebrow: string;
+  title: string;
+  paragraphs: string[];
+  facts: { value: string; label: string }[];
+  contact: { lead: string; name: string; role: string; email: string; cta: string };
+};
+export type JoinContent = { banner: BannerImage; intro: string; sections: JoinSection[]; scholarship?: Scholarship };
 
 function validateJoin(raw: unknown): JoinContent {
   const f = "join.json";
@@ -349,6 +356,21 @@ function validateJoin(raw: unknown): JoinContent {
     requireString(f, s.cta, `sections[${i}].cta`);
     (s.paragraphs ?? []).forEach((p, k) => requireString(f, p, `sections[${i}].paragraphs[${k}]`));
   });
+  const sch = j.scholarship;
+  if (sch) {
+    for (const key of ["eyebrow", "title"] as const) requireString(f, sch[key], `scholarship.${key}`);
+    (sch.paragraphs ?? []).forEach((p, i) => requireString(f, p, `scholarship.paragraphs[${i}]`));
+    (sch.facts ?? []).forEach((x, i) => {
+      requireString(f, x.value, `scholarship.facts[${i}].value`);
+      requireString(f, x.label, `scholarship.facts[${i}].label`);
+    });
+    for (const key of ["lead", "name", "role", "email", "cta"] as const) {
+      requireString(f, sch.contact?.[key], `scholarship.contact.${key}`);
+    }
+    if (!/^\S+@\S+\.\S+$/.test(sch.contact.email)) {
+      throw new ContentError(f, `"scholarship.contact.email" must be an email address, like "lin@cs.utexas.edu".`);
+    }
+  }
   return j;
 }
 

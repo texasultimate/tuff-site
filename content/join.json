@@ -28,5 +28,25 @@
       ],
       "cta": "Ask us anything"
     }
-  ]
+  ],
+  "scholarship": {
+    "eyebrow": "Scholarships",
+    "title": "Up to $25,000 to play for TUFF",
+    "paragraphs": [
+      "Scholarships are available to play ultimate for TUFF at the University of Texas, with the largest worth $25,000 for your first year. Texas has a well-defined process for establishing residency, so after your first year you could pay in-state tuition, which this year was under $12,000.",
+      "The application deadline for fall admission is December 1. Our team has no influence over admissions, and UT is not an easy school to get into, but we'll do our best to advise you through the process."
+    ],
+    "facts": [
+      { "value": "$25,000", "label": "Largest first-year scholarship" },
+      { "value": "<$12,000", "label": "In-state tuition this year, possible after year one" },
+      { "value": "Dec 1", "label": "Application deadline for fall admission" }
+    ],
+    "contact": {
+      "lead": "Questions about the scholarship? Reach out to our head coach directly.",
+      "name": "Calvin Lin",
+      "role": "TUFF Head Coach",
+      "email": "lin@cs.utexas.edu",
+      "cta": "Email Coach Lin"
+    }
+  }
 }

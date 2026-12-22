@@ -112,3 +112,7 @@ Each of those pages has a `banner` with `src` and `alt`, plus optional framing s
 | `fit` | `"contain"` shows the whole photo at full header height against the right edge, with `fade` as the % of the photo that fades in on its left (Roster uses this). |
 
 Numbers go without quotes. The three photos beside the roster table are the `photos` list in `roster.json`.
+
+### Scholarship box (`scholarship` in join.json)
+
+The dark box under the two Join halves. Edit `title`, `paragraphs`, the three `facts` (big number plus label), and `contact`. Delete the whole `scholarship` block to hide the box.

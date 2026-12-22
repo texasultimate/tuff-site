@@ -11,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function JoinPage() {
   const mailto = `mailto:${site.contact.email}`;
+  const { scholarship } = join;
 
   return (
     <>
@@ -34,6 +35,47 @@ export default function JoinPage() {
           </section>
         ))}
       </div>
+
+      {scholarship && (
+        <div className="container">
+          <section className={`${styles.scholarship} on-dark`} aria-labelledby="scholarship-heading">
+            <div className={styles.scholarshipText}>
+              <p className={styles.scholarshipEyebrow}>{scholarship.eyebrow}</p>
+              <h2 id="scholarship-heading" className={styles.scholarshipTitle}>
+                {scholarship.title}
+              </h2>
+              {scholarship.paragraphs.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+
+            {scholarship.facts.length > 0 && (
+              <dl className={styles.facts}>
+                {scholarship.facts.map((x) => (
+                  <div key={x.label} className={styles.fact}>
+                    <dt className={styles.factLabel}>{x.label}</dt>
+                    <dd className={styles.factValue}>{x.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            <div className={styles.coach}>
+              <p className={styles.coachLead}>{scholarship.contact.lead}</p>
+              <p className={styles.coachName}>
+                {scholarship.contact.name}
+                <span className={styles.coachRole}>{scholarship.contact.role}</span>
+              </p>
+              <p className={styles.coachEmail}>
+                <a href={`mailto:${scholarship.contact.email}`}>{scholarship.contact.email}</a>
+              </p>
+              <a href={`mailto:${scholarship.contact.email}`} className={`button ${styles.coachButton}`}>
+                {scholarship.contact.cta}
+              </a>
+            </div>
+          </section>
+        </div>
+      )}
 
       <p className={`container ${styles.email}`}>
         Email us at <a href={mailto}>{site.contact.email}</a>

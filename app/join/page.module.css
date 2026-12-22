@@ -53,6 +53,142 @@
   margin-bottom: 1.75rem;
 }
 
+/* ---------- Scholarship: full width under both halves ---------- */
+.scholarship {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-areas:
+    "text coach"
+    "facts facts";
+  gap: clamp(1.5rem, 4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(1.75rem, 4.5vw, 3rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+  border-top: 6px solid var(--color-orange);
+  border-radius: var(--radius);
+}
+
+.scholarshipText {
+  grid-area: text;
+}
+
+.scholarshipText p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+  color: rgb(255 255 255 / 0.9);
+}
+
+.scholarshipText p + p {
+  margin-top: 1rem;
+}
+
+.scholarshipText .scholarshipEyebrow {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e07a2a;
+}
+
+.scholarshipTitle {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.facts {
+  grid-area: facts;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.75rem;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1rem 1.25rem 1.25rem;
+  background: var(--color-surface-raised);
+  border-radius: var(--radius);
+}
+
+.factValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #e07a2a;
+}
+
+.factLabel {
+  margin-top: 0.4rem;
+  color: var(--color-text-muted-on-dark);
+}
+
+/* Coach contact: the call to action for any scholarship question. */
+.coach {
+  grid-area: coach;
+  align-self: start;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  background: var(--color-orange);
+  border-radius: var(--radius);
+}
+
+.coachLead {
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.coachName {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.coachRole {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.coachEmail {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+
+.coachEmail a {
+  color: var(--color-white);
+}
+
+.coach .coachButton {
+  color: var(--color-orange-dark);
+  background: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.coach .coachButton:hover {
+  color: var(--color-white);
+  background: var(--color-black);
+  border-color: var(--color-black);
+}
+
+@media (max-width: 860px) {
+  .scholarship {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "text"
+      "facts"
+      "coach";
+  }
+}
+
 .email {
   padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
   font-size: 1.0625rem;
