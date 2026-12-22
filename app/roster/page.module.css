@@ -1,0 +1,90 @@
+.banner {
+  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+}
+
+.body {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 4rem);
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.sectionTitle {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.tableWrap {
+  max-width: 28rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.6rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table thead th {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: var(--color-black);
+  border-bottom: 3px solid var(--color-orange);
+}
+
+.table tbody th {
+  font-weight: 600;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #f6f6f6;
+}
+
+.table .num {
+  width: 4.5rem;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.table tbody .num {
+  color: var(--color-orange-dark);
+}
+
+.star {
+  margin-left: 0.15em;
+  font-weight: 800;
+  color: var(--color-orange-dark);
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.coaches {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  font-size: 1.125rem;
+  font-weight: 600;
+}

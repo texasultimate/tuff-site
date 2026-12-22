@@ -1,0 +1,33 @@
+{
+  "players": [
+    { "first": "Aidan", "last": "Pulido", "number": 25 },
+    { "first": "Andy", "last": "Wang", "number": 20 },
+    { "first": "Andy", "last": "Zhou", "number": 38, "captain": true },
+    { "first": "Ben", "last": "Prince", "number": 16 },
+    { "first": "Damon", "last": "Hong", "number": 21 },
+    { "first": "Dillon", "last": "Doubrava", "number": 24 },
+    { "first": "Driscoll", "last": "Strong", "number": 2 },
+    { "first": "Elliot", "last": "Ylagan", "number": 23 },
+    { "first": "Ethan", "last": "Averling", "number": 9 },
+    { "first": "Evan", "last": "Kaelin", "number": 15 },
+    { "first": "Haedon", "last": "Cunningham", "number": 69 },
+    { "first": "Hudson", "last": "Degroff", "number": 14 },
+    { "first": "Isaac", "last": "Fuzat", "number": 1 },
+    { "first": "Jacob", "last": "Suchomel", "number": 12 },
+    { "first": "Jacob", "last": "Zeiter", "number": 67 },
+    { "first": "Jannis", "last": "Gauger", "number": 31 },
+    { "first": "Joe", "last": "Sunukjian", "number": 42 },
+    { "first": "John", "last": "Boland", "number": 0 },
+    { "first": "Josh", "last": "Cremer", "number": 99 },
+    { "first": "Jules", "last": "Langert", "number": 11 },
+    { "first": "Max", "last": "Malinak", "number": 3 },
+    { "first": "Mitch", "last": "Blaha", "number": 34, "captain": true },
+    { "first": "OJ", "last": "Johnson", "number": 10 },
+    { "first": "Owen", "last": "Smith", "number": 5 },
+    { "first": "Reed", "last": "Watts", "number": 29 },
+    { "first": "Sharan", "last": "Sethi", "number": 4, "captain": true },
+    { "first": "Taylor", "last": "Masterson", "number": 22 },
+    { "first": "Zach", "last": "White", "number": 7 }
+  ],
+  "coaches": ["Calvin Lin", "Matt Chambers", "Jack Joshi"]
+}

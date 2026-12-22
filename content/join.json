@@ -1,0 +1,24 @@
+{
+  "intro": "Whether you've been throwing since middle school or have never touched a disc, there's a place for you on Texas Men's Ultimate.",
+  "sections": [
+    {
+      "eyebrow": "High school seniors",
+      "title": "Thinking about UT?",
+      "paragraphs": [
+        "Email the captains with any questions you have: ultimate, admissions, academics, housing, or what life in Austin is actually like. We've all been in your shoes recently and are happy to help.",
+        "Better yet, come visit. UT Austin is one of the best public universities in the country, and the easiest way to see if it fits is to spend a day here. Bring your cleats, hop in for a practice, and grab food with us after. If you want a feel for the academic side too, ask and we'll try to set you up to tag along to a class."
+      ],
+      "cta": "Email the captains"
+    },
+    {
+      "eyebrow": "New to ultimate",
+      "title": "Never played? Perfect.",
+      "paragraphs": [
+        "Looking to join something in college? Whether you're an athlete hunting for a competitive sport or just looking for a chill way to have fun and meet people, Texas Men's Ultimate is the program for you.",
+        "TUFF, our A team, is a competitive squad that travels around the country, and we're always willing to take on promising raw talent. Graze, our B team, is much more relaxed: you get to learn the game, play tournaments, and hang out with the boys.",
+        "TUFF holds tryouts. Graze doesn't: everyone already has a spot."
+      ],
+      "cta": "Ask us anything"
+    }
+  ]
+}

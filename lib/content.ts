@@ -9,6 +9,8 @@ import siteJson from "@/content/site.json";
 import scheduleJson from "@/content/schedule.json";
 import alumniJson from "@/content/alumni.json";
 import historyJson from "@/content/history.json";
+import rosterJson from "@/content/roster.json";
+import joinJson from "@/content/join.json";
 
 export const TEAMS = ["TUFF", "Graze", "TBD"] as const;
 export type TeamName = (typeof TEAMS)[number];
@@ -258,10 +260,55 @@ function validateHistory(raw: unknown): History {
   return h;
 }
 
+export type Player = { first: string; last: string; number: number; captain?: boolean };
+export type Roster = { players: Player[]; coaches: string[] };
+
+function validateRoster(raw: unknown): Roster {
+  const f = "roster.json";
+  const r = raw as Roster;
+  const seen = new Map<number, string>();
+  (r.players ?? []).forEach((p, i) => {
+    requireString(f, p.first, `players[${i}].first`);
+    requireString(f, p.last, `players[${i}].last`);
+    if (typeof p.number !== "number" || !Number.isInteger(p.number) || p.number < 0) {
+      throw new ContentError(f, `"players[${i}].number" must be a jersey number written without quotes, e.g. 7.`);
+    }
+    const other = seen.get(p.number);
+    if (other) {
+      throw new ContentError(f, `${p.first} ${p.last} and ${other} both wear #${p.number}.`);
+    }
+    seen.set(p.number, `${p.first} ${p.last}`);
+    if (p.captain !== undefined && typeof p.captain !== "boolean") {
+      throw new ContentError(f, `"players[${i}].captain" must be true or false, without quotes.`);
+    }
+  });
+  (r.coaches ?? []).forEach((c, i) => requireString(f, c, `coaches[${i}]`));
+  // Always shown in jersey-number order, whatever order the file lists them in.
+  return { players: [...(r.players ?? [])].sort((a, b) => a.number - b.number), coaches: r.coaches ?? [] };
+}
+
+export type JoinSection = { eyebrow: string; title: string; paragraphs: string[]; cta: string };
+export type JoinContent = { intro: string; sections: JoinSection[] };
+
+function validateJoin(raw: unknown): JoinContent {
+  const f = "join.json";
+  const j = raw as JoinContent;
+  requireString(f, j.intro, "intro");
+  (j.sections ?? []).forEach((s, i) => {
+    requireString(f, s.eyebrow, `sections[${i}].eyebrow`);
+    requireString(f, s.title, `sections[${i}].title`);
+    requireString(f, s.cta, `sections[${i}].cta`);
+    (s.paragraphs ?? []).forEach((p, k) => requireString(f, p, `sections[${i}].paragraphs[${k}]`));
+  });
+  return j;
+}
+
 export const site: SiteContent = validateSite(siteJson);
 export const history: History = validateHistory(historyJson);
 export const schedule: Schedule = validateSchedule(scheduleJson);
 export const alumniWeekend: AlumniWeekend = validateAlumni(alumniJson);
+export const roster: Roster = validateRoster(rosterJson);
+export const join: JoinContent = validateJoin(joinJson);
 
 /** "2027-01-23" + "2027-01-24" → "Jan 23 – 24, 2027". Dates are treated as calendar days, never shifted by time zone. */
 export function formatDateRange(startDate: string, endDate: string): string {

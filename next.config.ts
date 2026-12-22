@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     // Required in Next.js 16: the image qualities the optimizer may serve.
     qualities: [75],
   },
+  // The Calendar tab points at the homepage schedule for now.
+  async redirects() {
+    return [{ source: "/calendar", destination: "/#schedule", permanent: false }];
+  },
 };
 
 export default nextConfig;

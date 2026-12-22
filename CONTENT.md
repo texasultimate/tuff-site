@@ -75,6 +75,16 @@ If your edit has a mistake (a missing comma, a misspelled team name, a bad date)
 | `results` | TUFF's year-by-year table, newest first. Add a new season at the **top**: `{ "year": 2027, "regionals": "2nd", "nationals": "T-5th" },` (the year has no quotes). A regional `"1st"` is highlighted automatically. |
 | `earlierNationals` | The pre-2002 Nationals finishes shown below the table. |
 
+## Roster page: `content/roster.json`
+
+Each player looks like `{ "first": "Zach", "last": "White", "number": 7 }`. The number has no quotes. For a captain, add `"captain": true` and the site shows an `*` next to their name. List players in any order: the page always sorts them by jersey number. Two players with the same number will stop the deploy. `coaches` is a list of names, shown in the order you write them.
+
+## Join page: `content/join.json`
+
+`intro` is the line under the page title. `sections` holds the two side-by-side halves, each with an `eyebrow` (small orange label), a `title`, `paragraphs`, and `cta` (the button text). Both buttons open an email to the address in `site.json`.
+
+The Calendar tab currently goes to the schedule on the homepage. That's set in `next.config.ts` and `lib/navigation.ts`.
+
 ## Photos and video
 
 Put files in `public/images/` (or `public/videos/`) and point to them from `site.json` as `/images/filename.jpg`. To swap a photo, give the new file a **new name** and update the path in `site.json`. Reusing the old name works too, but browsers and the image cache may keep showing the old photo for a few hours.

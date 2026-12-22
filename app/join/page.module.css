@@ -1,0 +1,75 @@
+.banner {
+  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+}
+
+.intro {
+  max-width: 44rem;
+  margin-top: 1rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+  color: rgb(255 255 255 / 0.9);
+}
+
+.halves {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.half {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  background: #f6f6f6;
+  border-top: 6px solid var(--color-orange);
+  border-radius: var(--radius);
+}
+
+.half p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+}
+
+.half p + p {
+  margin-top: 1rem;
+}
+
+.eyebrow {
+  font-family: var(--font-display);
+  font-size: 1rem !important;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-orange-dark);
+}
+
+.halfTitle {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Space between the last paragraph and the button, which sits at the bottom so both halves line up. */
+.half p:last-of-type {
+  margin-bottom: 1.75rem;
+}
+
+.email {
+  padding-bottom: clamp(3.5rem, 8vw, 5.5rem);
+  font-size: 1.0625rem;
+}
+
+.email a {
+  font-weight: 700;
+  color: var(--color-orange-dark);
+}
