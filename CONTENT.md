@@ -29,11 +29,11 @@ If your edit has a mistake (a missing comma, a misspelled team name, a bad date)
 |---|---|
 | `season` | Shown as the section heading, e.g. `"2026–27"` → "2026–27 Season". |
 | `name` | Tournament name. |
-| `startDate`, `endDate` | `YYYY-MM-DD`. For a one-day event, use the same date for both. If the dates aren't set yet, write `"TBD"` for **both**; it shows as "Dates TBD" and is listed after the dated tournaments. |
+| `startDate`, `endDate` | `YYYY-MM-DD`. For a one-day event, use the same date for both. If the dates aren't set yet, write `"TBD"` for **both**; it shows as "Dates TBD". |
 | `location` | City and state, e.g. `"Austin, TX"`, or `"TBD"`. |
 | `teams` | `["TUFF"]`, `["Graze"]`, or `["TUFF", "Graze"]`, or `["TBD"]`. Capitalization matters. |
 
-- The order doesn't matter; the site sorts by date.
+- Tournaments appear in the order you write them, so keep them in schedule order (e.g. conferences and regionals before Nationals, even if their dates are TBD).
 - Once a tournament's end date has passed, it's automatically marked **Completed** (the homepage refreshes daily).
 - To add a tournament, copy an existing `{ ... }` block, paste it after a comma, and edit it. Every block except the last needs a comma after its closing `}`.
 - To show "schedule coming soon", use `"tournaments": []`.
@@ -64,6 +64,16 @@ If your edit has a mistake (a missing comma, a misspelled team name, a bad date)
 | `attendanceForm.embedUrl` | Leave as `""` to show a button. To show the form directly on the page instead, set it to the form link with `?embedded=true` at the end. This only works if the form doesn't require Google sign-in. |
 | `timeline` | One `{ ... }` block per event, in order: `day` (events with the same `day` are grouped together), `time`, `title`, `description`, and an optional `link` with `label` and `url`. |
 | `extras` | The highlighted box below the schedule. |
+
+## History page: `content/history.json`
+
+| Field | Controls |
+|---|---|
+| `intro` | The paragraph under the page title. |
+| `stats` | The number cards at the top: each has a `value` (e.g. `"30"`) and a `label`. Update these after each season. |
+| `eras` | The history sections, each with a `title` and a list of `paragraphs`. |
+| `results` | TUFF's year-by-year table, newest first. Add a new season at the **top**: `{ "year": 2027, "regionals": "2nd", "nationals": "T-5th" },` (the year has no quotes). A regional `"1st"` is highlighted automatically. |
+| `earlierNationals` | The pre-2002 Nationals finishes shown below the table. |
 
 ## Photos and video
 

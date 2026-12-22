@@ -1,0 +1,162 @@
+.banner {
+  padding-top: calc(var(--nav-height) + clamp(3rem, 8vw, 5rem));
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.title {
+  font-size: clamp(2.75rem, 8vw, 5rem);
+}
+
+.intro {
+  max-width: 44rem;
+  margin-top: 1rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+  color: rgb(255 255 255 / 0.9);
+}
+
+/* ---------- Stat strip ---------- */
+.stats {
+  padding-block: 0 clamp(2.5rem, 6vw, 4rem);
+  color: var(--color-white);
+  background: var(--color-surface);
+}
+
+.statList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+  margin: 0 auto;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding: 1.25rem 1.25rem 1.5rem;
+  background: var(--color-surface-raised);
+  border-top: 4px solid var(--color-orange);
+  border-radius: var(--radius);
+}
+
+.statValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 6vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  color: #e07a2a; /* lighter burnt orange: 7:1 on this background */
+}
+
+.statLabel {
+  margin-top: 0.5rem;
+  color: var(--color-text-muted-on-dark);
+}
+
+/* ---------- Eras ---------- */
+.eras {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  padding-block: clamp(3rem, 7vw, 5rem) 0;
+}
+
+.era {
+  max-width: 44rem;
+  padding-left: 1.5rem;
+  border-left: 4px solid var(--color-orange);
+}
+
+.era p {
+  font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
+}
+
+.era p + p {
+  margin-top: 1rem;
+}
+
+.eraTitle {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.75rem, 3.5vw, 2.375rem);
+}
+
+/* ---------- Results ---------- */
+.results {
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(3.5rem, 8vw, 5.5rem);
+}
+
+.sectionTitle {
+  margin-bottom: 1.5rem;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+}
+
+.tableWrap {
+  max-width: 36rem;
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 0.65rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table thead th {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-white);
+  background: var(--color-black);
+  border-bottom: 3px solid var(--color-orange);
+}
+
+.table tbody th {
+  font-weight: 700;
+}
+
+.table tbody tr:nth-child(even) {
+  background: #f6f6f6;
+}
+
+.table td[data-highlight="true"] {
+  font-weight: 700;
+  color: var(--color-orange-dark);
+}
+
+.note {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  color: var(--color-text-muted);
+}
+
+.subTitle {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+.earlier {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  max-width: 44rem;
+  list-style: none;
+}
+
+.earlier li {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+.earlierYear {
+  font-weight: 700;
+}

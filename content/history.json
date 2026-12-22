@@ -1,0 +1,70 @@
+{
+  "intro": "Texas Men's Ultimate has been playing since 1978. In that time we've been to the college national championships 30 times, the second most of any program in D-I men's history.",
+  "stats": [
+    { "value": "30", "label": "Nationals appearances, 2nd all-time" },
+    { "value": "8", "label": "Straight trips to Nationals, 2018–2026" },
+    { "value": "9", "label": "Regional titles since 2002" },
+    { "value": "2nd", "label": "Best national finish, 1988" }
+  ],
+  "eras": [
+    {
+      "title": "1978 to the early '90s: The early years",
+      "paragraphs": [
+        "Texas Ultimate started in 1978 and was a regular at Nationals by the mid-'80s. Texas reached the national final in 1988 and the semifinals in 1989, powered by G.C.'s throws and Bagger's catches. Teams led by Homey and Chris Stone kept Texas at Nationals into the early '90s."
+      ]
+    },
+    {
+      "title": "Late '90s to 2002: Rebuilding",
+      "paragraphs": [
+        "Texas disappeared from the national scene in the mid-to-late '90s. Around 2000, a new group led by Skippy, Scotty B and Bchill rebuilt the program around one goal: get back to Nationals. The team also picked up a new name, one that was more fun to say at parties than to UT RecSports. In 2001 the program added its first B team, to bring in new players and develop returning ones. Its original name didn't survive either, and it eventually became Graze.",
+        "In spring 2002, after RecSports insisted on a change, the A team became TUFF: Texas Ultimate Frisbee Friends. That season TUFF won the regional championship in Little Rock, Arkansas, and returned to Nationals."
+      ]
+    },
+    {
+      "title": "2002–today: A national contender",
+      "paragraphs": [
+        "Since 2002, TUFF has been one of the most consistent programs in college ultimate, highlighted by a semifinal run in 2009. That consistency has carried into the 2020s. TUFF has finished in the top three at Regionals every season since 2018, reached the national quarterfinals in 2021 and 2023, and extended its Nationals streak to eight straight years through 2026 (the 2020 season was cancelled). Graze has built its own reputation as a competitive B team, regularly playing other schools' A teams and qualifying for Regionals as recently as 2023."
+      ]
+    }
+  ],
+  "results": [
+    { "year": 2026, "regionals": "2nd", "nationals": "T-15th" },
+    { "year": 2025, "regionals": "3rd", "nationals": "T-13th" },
+    { "year": 2024, "regionals": "2nd", "nationals": "T-9th" },
+    { "year": 2023, "regionals": "2nd", "nationals": "T-5th" },
+    { "year": 2022, "regionals": "2nd", "nationals": "T-9th" },
+    { "year": 2021, "regionals": "2nd", "nationals": "T-5th" },
+    { "year": 2020, "regionals": "Cancelled", "nationals": "Cancelled" },
+    { "year": 2019, "regionals": "2nd", "nationals": "T-9th" },
+    { "year": 2018, "regionals": "1st", "nationals": "T-9th" },
+    { "year": 2017, "regionals": "4th", "nationals": "—" },
+    { "year": 2016, "regionals": "3rd", "nationals": "—" },
+    { "year": 2015, "regionals": "3rd", "nationals": "T-7th" },
+    { "year": 2014, "regionals": "2nd", "nationals": "T-5th" },
+    { "year": 2013, "regionals": "1st", "nationals": "T-9th" },
+    { "year": 2012, "regionals": "2nd", "nationals": "10th" },
+    { "year": 2011, "regionals": "3rd", "nationals": "T-13th" },
+    { "year": 2010, "regionals": "3rd", "nationals": "—" },
+    { "year": 2009, "regionals": "1st", "nationals": "T-3rd" },
+    { "year": 2008, "regionals": "1st", "nationals": "T-11th" },
+    { "year": 2007, "regionals": "1st", "nationals": "T-7th" },
+    { "year": 2006, "regionals": "1st", "nationals": "T-7th" },
+    { "year": 2005, "regionals": "1st", "nationals": "T-5th" },
+    { "year": 2004, "regionals": "3rd", "nationals": "—" },
+    { "year": 2003, "regionals": "1st", "nationals": "T-5th" },
+    { "year": 2002, "regionals": "1st", "nationals": "T-15th" }
+  ],
+  "resultsNote": "T = tied. — = did not qualify for Nationals.",
+  "earlierNationals": [
+    { "year": 1984, "finish": "finish unknown" },
+    { "year": 1985, "finish": "T-5th" },
+    { "year": 1986, "finish": "T-11th" },
+    { "year": 1987, "finish": "T-5th" },
+    { "year": 1988, "finish": "2nd" },
+    { "year": 1989, "finish": "T-3rd" },
+    { "year": 1990, "finish": "T-9th" },
+    { "year": 1992, "finish": "finish unknown" },
+    { "year": 1993, "finish": "T-5th" },
+    { "year": 1994, "finish": "T-11th" }
+  ]
+}

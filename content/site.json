@@ -27,14 +27,15 @@
     "eyebrow": "About the club",
     "heading": "One program. Two competitive teams.",
     "paragraphs": [
-      "Texas Men's Ultimate has been playing at UT Austin since 1978. The program fields two teams, TUFF and Graze, and both compete in USA Ultimate's College Series in the South Central region.",
-      "If you're a senior deciding where to play in college, here's what matters: there's a competitive team for you at Texas whether or not you make TUFF your first year. Graze plays its own tournament schedule and is part of the same program, so you keep competing and developing from day one."
+      "Texas Men's Ultimate has played at UT Austin since 1978. We're a UT RecSports club with two teams, TUFF and Graze, and both compete in USA Ultimate's College Series in the South Central region. Texas has been to the college national championships 30 times, the second most of any D-I men's program ever, including eight straight trips from 2018 to 2026.",
+      "TUFF and Graze train side by side as one program. The roster changes every year, but the culture doesn't: players push each other at every practice, compete hard every weekend, and leave the program better than they found it.",
+      "Off the field, we host tournaments, including College Centex, which brings top college teams to Austin. Many of our players also give back by coaching ultimate in the Austin area."
     ],
     "teams": [
       {
         "name": "TUFF",
         "label": "A team",
-        "description": "The program's A team, competing at the top level of the USA Ultimate College Series in the South Central region.",
+        "description": "The A team. Thirty trips to Nationals, the second most of any program ever, and eight in a row from 2018 to 2026.",
         "image": {
           "src": "/images/team-tuff-photo.jpg",
           "alt": "The TUFF team posing together in burnt orange jerseys on a turf field"
@@ -43,7 +44,7 @@
       {
         "name": "Graze",
         "label": "B team",
-        "description": "A competitive team with its own tournament schedule and a direct path to TUFF. New players get real games and real reps.",
+        "description": "The B team, and a competitive team in its own right. Graze plays its own tournament schedule, takes on other schools' A teams, and is the path to TUFF.",
         "image": {
           "src": "/images/team-graze-photo.jpg",
           "alt": "The Graze team posing together on a grass field"
@@ -56,7 +57,7 @@
     }
   },
   "contact": {
-    "email": "PLACEHOLDER@example.com",
+    "email": "texasultimate@gmail.com",
     "instagram": "https://www.instagram.com/PLACEHOLDER"
   },
   "photoCredits": []

@@ -8,6 +8,7 @@
 import siteJson from "@/content/site.json";
 import scheduleJson from "@/content/schedule.json";
 import alumniJson from "@/content/alumni.json";
+import historyJson from "@/content/history.json";
 
 export const TEAMS = ["TUFF", "Graze", "TBD"] as const;
 export type TeamName = (typeof TEAMS)[number];
@@ -162,13 +163,8 @@ function validateSchedule(raw: unknown): Schedule {
       }
     });
   });
-  // Dated tournaments in date order; TBD ones last, in the order they're written.
-  const dated = schedule.tournaments.filter((t) => !isTbd(t));
-  const tbd = schedule.tournaments.filter(isTbd);
-  return {
-    ...schedule,
-    tournaments: [...dated.sort((a, b) => a.startDate.localeCompare(b.startDate)), ...tbd],
-  };
+  // Shown in the order they're written in the file (so e.g. TBD conferences can sit before Nationals).
+  return schedule;
 }
 
 export type AlumniWeekend = {
@@ -224,7 +220,46 @@ function validateAlumni(raw: unknown): AlumniWeekend {
   return a;
 }
 
+export type History = {
+  intro: string;
+  stats: { value: string; label: string }[];
+  eras: { title: string; paragraphs: string[] }[];
+  results: { year: number; regionals: string; nationals: string }[];
+  resultsNote: string;
+  earlierNationals: { year: number; finish: string }[];
+};
+
+function validateHistory(raw: unknown): History {
+  const f = "history.json";
+  const h = raw as History;
+  requireString(f, h.intro, "intro");
+  (h.stats ?? []).forEach((s, i) => {
+    requireString(f, s.value, `stats[${i}].value`);
+    requireString(f, s.label, `stats[${i}].label`);
+  });
+  (h.eras ?? []).forEach((e, i) => {
+    requireString(f, e.title, `eras[${i}].title`);
+    e.paragraphs.forEach((p, j) => requireString(f, p, `eras[${i}].paragraphs[${j}]`));
+  });
+  const checkYear = (y: unknown, path: string) => {
+    if (typeof y !== "number" || !Number.isInteger(y)) {
+      throw new ContentError(f, `"${path}" must be a year written as a number without quotes, e.g. 2027.`);
+    }
+  };
+  (h.results ?? []).forEach((r, i) => {
+    checkYear(r.year, `results[${i}].year`);
+    requireString(f, r.regionals, `results[${i}].regionals`);
+    requireString(f, r.nationals, `results[${i}].nationals`);
+  });
+  (h.earlierNationals ?? []).forEach((r, i) => {
+    checkYear(r.year, `earlierNationals[${i}].year`);
+    requireString(f, r.finish, `earlierNationals[${i}].finish`);
+  });
+  return h;
+}
+
 export const site: SiteContent = validateSite(siteJson);
+export const history: History = validateHistory(historyJson);
 export const schedule: Schedule = validateSchedule(scheduleJson);
 export const alumniWeekend: AlumniWeekend = validateAlumni(alumniJson);
 
