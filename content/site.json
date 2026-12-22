@@ -14,7 +14,7 @@
     "media": "image",
     "image": {
       "src": "/images/hero-tuff.jpg",
-      "alt": "A TUFF player in a burnt orange jersey reaching to block a throw",
+      "alt": "A TUFF player in a burnt orange jersey reaching to throw a backhand",
       "focalPoint": "left top",
       "focalPointMobile": "62% top"
     },
@@ -28,8 +28,7 @@
     "heading": "One program. Two competitive teams.",
     "paragraphs": [
       "Texas Men's Ultimate has played at UT Austin since 1978. We're a UT RecSports club with two teams, TUFF and Graze, and both compete in USA Ultimate's College Series in the South Central region. Texas has been to the college national championships 30 times, the second most of any D-I men's program ever, including eight straight trips from 2018 to 2026.",
-      "TUFF and Graze train side by side as one program. The roster changes every year, but the culture doesn't: players push each other at every practice, compete hard every weekend, and leave the program better than they found it.",
-      "Off the field, we host tournaments, including College Centex, which brings top college teams to Austin. Many of our players also give back by coaching ultimate in the Austin area."
+      "Additionally, we host College Centex, which brings top college teams to Austin every year. Many of our players give back by coaching ultimate in the Austin area. Off the field, we have many social events, such as poker nights, two-stepping, holiday parties."
     ],
     "teams": [
       {
@@ -58,7 +57,7 @@
   },
   "contact": {
     "email": "texasultimate@gmail.com",
-    "instagram": "https://www.instagram.com/PLACEHOLDER"
+    "instagram": "https://www.instagram.com/texasmensultimate/?hl=en"
   },
   "photoCredits": []
 }
