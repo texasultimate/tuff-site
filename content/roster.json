@@ -5,7 +5,7 @@
     "focalPoint": "50% 50%",
     "focalPointMobile": "45% 55%",
     "width": 100,
-    "fade": 22,
+    "fade": 10,
     "fit": "contain"
   },
   "players": [
