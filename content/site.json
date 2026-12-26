@@ -14,7 +14,7 @@
     "media": "image",
     "image": {
       "src": "/images/hero-tuff.jpg",
-      "alt": "A TUFF player in a burnt orange jersey reaching to throw a backhand",
+      "alt": "A Texas TUFF player in a burnt orange jersey reaching to throw a backhand",
       "focalPoint": "left top",
       "focalPointMobile": "62% top"
     },
@@ -32,21 +32,21 @@
     ],
     "teams": [
       {
-        "name": "TUFF",
+        "name": "Texas TUFF",
         "label": "A team",
         "description": "The competitive team. Thirty trips to Nationals, the second most of any program ever, and eight in a row from 2018 to 2026. Travels around the country to play against the country's best.",
         "image": {
           "src": "/images/team-tuff-photo.jpg",
-          "alt": "The TUFF team posing together in burnt orange jerseys on a turf field"
+          "alt": "Texas TUFF team posing together in burnt orange jerseys on a turf field"
         }
       },
       {
-        "name": "Graze",
+        "name": "Texas Graze",
         "label": "B team",
         "description": "The developmental team. Competitive in its own right, Graze plays its own tournament schedule, travels around Texas, and helps players take that next step in their game.",
         "image": {
           "src": "/images/team-graze-photo.jpg",
-          "alt": "The Graze team posing together on a grass field"
+          "alt": "Texas Graze team posing together on a grass field"
         }
       }
     ],
